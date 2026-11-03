@@ -34,3 +34,6 @@ services:
       SUPERTOKENS_API_KEY: ${SUPERTOKENS_API_KEY}
     depends_on:
       - supertokens-core
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.authn-service-dev.rule=PathPrefix(`/auth`) || PathPrefix(`/api/test-connection`)

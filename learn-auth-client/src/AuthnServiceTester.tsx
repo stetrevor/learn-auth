@@ -7,7 +7,7 @@ export function AuthnServiceTester() {
   async function fetchProtectedData() {
     try {
       // Just use the standard browser fetch
-      const response = await fetch("http://localhost:8000/api/test-connection");
+      const response = await fetch("/api/test-connection");
 
       if (response.ok) {
         const data = await response.json();

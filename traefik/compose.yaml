@@ -2,15 +2,15 @@ services:
   traefik:
     image: traefik:latest
     command:
-      - "--api.insecure=true" # Enables the Traefik dashboard
-      - "--providers.docker=true"
-      # - "--providers.docker.exposedbydefault=false" # Only route containers with traefik.enable=true
-      - "--entrypoints.web.address=:80"
-    ports:
-      - "80:80" # Main entrypoint for frontend requests
-      - "8080:8080" # Traefik dashboard
+      - --api.insecure=true # Enables the Traefik dashboard
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false # Only route containers with traefik.enable=true
+      - --entrypoints.web.address=:80
     volumes:
       # Allows Traefik to listen to Docker events for dynamic routing
-      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - 80:80
+      - 8080:8080
     profiles:
       - dev
