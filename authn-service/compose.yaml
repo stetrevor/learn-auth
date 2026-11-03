@@ -1,0 +1,29 @@
+services:
+  -prod:
+    image: learn-auth/-prod
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    profiles:
+      - prod
+
+  -dev:
+    image: learn-auth/-prod
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    command: [ "/app/.venv/bin/fastapi", "dev", "/app/main.py", "--port", "8000", "--host", "0.0.0.0" ]
+    ports:
+      - "8000:8000"
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+        - action: rebuild
+          path: ./pyproject.toml
+    profiles:
+      - dev
