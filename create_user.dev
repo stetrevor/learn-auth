@@ -16,6 +16,8 @@ docker compose exec supertokens-core curl --location --request POST 'http://loca
 username: user1@mail.com
 password: user1@mail.com
 
+user1@mail.com
+
 {"status":"OK","user":{"email":"test123@mail.com","userId":"8734f241-dc58-432d-a6ce-b1f18b0bc50f","timeJoined":1793668988005}}
 
 
