@@ -1,3 +1,9 @@
 include:
   - learn-auth-client/compose.yaml
   - authn-service/compose.yaml
+  - supertokens/compose.yaml
+  - traefik/compose.yaml
+
+# networks:
+#   public_net:
+#   private_net:
