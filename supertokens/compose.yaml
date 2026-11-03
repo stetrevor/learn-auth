@@ -1,0 +1,23 @@
+services:
+  supertokens-core:
+    image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
+    env_file:
+      - ../.env
+    profiles:
+      - dev
+    depends_on:
+      - postgres-db
+
+  postgres-db:
+    image: postgres:latest
+    env_file:
+      - ../.env
+    profiles:
+      - dev
+    environment:
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

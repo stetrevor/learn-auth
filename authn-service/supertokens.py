@@ -13,6 +13,7 @@ init(
             "WEBSITE_DOMAIN", "http://localhost:5173"
         ),  # Your React URL
         api_base_path="/auth",
+        website_base_path="/auth",  # The base path for the website
     ),
     supertokens_config=SupertokensConfig(
         # Using the environment variables from your .env
