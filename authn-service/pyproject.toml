@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi[standard]>=0.162.0",
+    "supertokens-python>=0.31.4",
 ]
 
 [tool.uv.workspace]
