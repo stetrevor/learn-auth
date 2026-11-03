@@ -1,8 +1,9 @@
 services:
   supertokens-core:
     image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
-    env_file:
-      - ../.env
+    environment:
+      POSTGRESQL_CONNECTION_URI: ${POSTGRESQL_CONNECTION_URI}
+      API_KEYS: ${SUPERTOKENS_API_KEY}
     profiles:
       - dev
     depends_on:
@@ -10,12 +11,13 @@ services:
 
   postgres-db:
     image: postgres:latest
-    env_file:
-      - ../.env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      PGDATA: /var/lib/postgresql/data
     profiles:
       - dev
-    environment:
-      PGDATA: /var/lib/postgresql/data
     volumes:
       - pgdata:/var/lib/postgresql/data
 

@@ -27,7 +27,10 @@ services:
           path: ./pyproject.toml
     profiles:
       - dev
-    env_file:
-      - ../.env
+    environment:
+      APP_NAME: ${APP_NAME}
+      API_DOMAIN: ${API_DOMAIN}
+      WEBSITE_DOMAIN: ${WEBSITE_DOMAIN}
+      SUPERTOKENS_API_KEY: ${SUPERTOKENS_API_KEY}
     depends_on:
       - supertokens-core

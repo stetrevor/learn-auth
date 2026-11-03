@@ -28,5 +28,7 @@ services:
           path: package-lock.json
     profiles:
       - dev
-    env_file:
-      - ../.env
+    environment:
+      VITE_APP_NAME: ${APP_NAME}
+      VITE_API_DOMAIN: ${API_DOMAIN}
+      VITE_WEBSITE_DOMAIN: ${WEBSITE_DOMAIN}
