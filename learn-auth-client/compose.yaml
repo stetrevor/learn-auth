@@ -1,0 +1,32 @@
+services:
+  learn-auth-client-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    image: learn-auth/learn-auth-client-prod
+    ports:
+      - "8080:8080"
+    profiles:
+      - prod
+
+  learn-auth-client-dev:
+    build:
+      context: .
+      target: dev
+    image: learn-auth/learn-auth-client-dev
+    ports:
+      - "5173:5173"
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+        - action: rebuild
+          path: package.json
+        - action: rebuild
+          path: package-lock.json
+    profiles:
+      - dev
+    env_file:
+      - ../.env

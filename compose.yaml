@@ -1,0 +1,2 @@
+include:
+  - learn-auth-client/compose.yaml
