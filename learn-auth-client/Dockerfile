@@ -24,6 +24,7 @@ CMD ["npm", "run", "dev"]
 
 # Stage 3: Production Builder
 FROM base AS builder
+
 RUN npm run build
 
 # Stage 4: Production Runner (Nginx)
