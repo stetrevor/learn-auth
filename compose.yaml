@@ -1,2 +1,3 @@
 include:
   - learn-auth-client/compose.yaml
+  - authn-service/compose.yaml

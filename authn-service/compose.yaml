@@ -1,6 +1,6 @@
 services:
-  -prod:
-    image: learn-auth/-prod
+  authn-service-prod:
+    image: learn-auth/authn-service-prod
     build:
       context: .
       dockerfile: Dockerfile
@@ -9,8 +9,8 @@ services:
     profiles:
       - prod
 
-  -dev:
-    image: learn-auth/-prod
+  authn-service-dev:
+    image: learn-auth/authn-service-dev
     build:
       context: .
       dockerfile: Dockerfile
