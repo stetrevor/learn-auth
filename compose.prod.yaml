@@ -1,0 +1,17 @@
+include:
+  - learn-auth-client/compose.yaml
+  - authn-service/compose.yaml
+  - supertokens/compose.yaml
+  - traefik/compose.yaml
+
+networks:
+  proxy:
+    name: proxy
+    driver: bridge
+  internal:
+    name: internal
+    driver: bridge
+
+volumes:
+  pgdata-prod:
+    name: pgdata-prod

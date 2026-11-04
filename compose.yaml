@@ -3,3 +3,7 @@ include:
   - authn-service/compose.yaml
   - supertokens/compose.yaml
   - traefik/compose.yaml
+
+volumes:
+  pgdata-dev:
+    name: pgdata-dev

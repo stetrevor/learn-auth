@@ -25,6 +25,10 @@ CMD ["npm", "run", "dev"]
 # Stage 3: Production Builder
 FROM base AS builder
 
+ARG VITE_APP_NAME
+ARG VITE_API_DOMAIN
+ARG VITE_WEBSITE_DOMAIN
+
 RUN npm run build
 
 # Stage 4: Production Runner (Nginx)
