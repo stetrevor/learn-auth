@@ -1,0 +1,19 @@
+services:
+  learn-auth-client-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+      args:
+        VITE_APP_NAME: ${APP_NAME}
+        VITE_API_DOMAIN: ${API_DOMAIN}
+        VITE_WEBSITE_DOMAIN: ${WEBSITE_DOMAIN}
+    image: learn-auth/learn-auth-client-prod
+    profiles:
+      - prod
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.learn-auth-client-prod.rule=Host(`${WEBSITE_DOMAIN}`) && PathPrefix(`/`)
+      - traefik.http.services.learn-auth-client-prod.loadbalancer.server.port=8080

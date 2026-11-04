@@ -1,0 +1,23 @@
+services:
+  authn-service-prod:
+    image: learn-auth/authn-service-prod
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles:
+      - prod
+    environment:
+      APP_NAME: ${APP_NAME}
+      API_DOMAIN: ${API_DOMAIN}
+      WEBSITE_DOMAIN: ${WEBSITE_DOMAIN}
+      SUPERTOKENS_API_KEY: ${SUPERTOKENS_API_KEY}
+      SUPERTOKENS_CONNECTION_URI: ${SUPERTOKENS_CONNECTION_URI}
+    depends_on:
+      - supertokens-core-prod
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.authn-service-prod.rule=Host(`${API_DOMAIN}`) && (PathPrefix(`/auth`) || PathPrefix(`/api/test-connection`))
+      - traefik.http.services.authn-service-prod.loadbalancer.server.port=8000
+    networks:
+      - proxy
+      - internal

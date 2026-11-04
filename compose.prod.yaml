@@ -1,8 +1,8 @@
 include:
-  - learn-auth-client/compose.yaml
-  - authn-service/compose.yaml
-  - supertokens/compose.yaml
-  - traefik/compose.yaml
+  - learn-auth-client/compose.prod.yaml
+  - authn-service/compose.prod.yaml
+  - supertokens/compose.prod.yaml
+  - traefik/compose.prod.yaml
 
 networks:
   proxy:
