@@ -23,8 +23,6 @@ services:
       context: .
       target: dev
     image: learn-auth/learn-auth-client-dev
-    ports:
-      - "5173:5173"
     develop:
       watch:
         - action: sync
@@ -42,5 +40,5 @@ services:
       VITE_WEBSITE_DOMAIN: ${WEBSITE_DOMAIN}
     labels:
       - traefik.enable=true
-      - traefik.http.routers.learn-auth-client-dev.rule=PathPrefix(`/`)
-      - traefik.http.routers.learn-auth-client-dev.entrypoints=web
+      - traefik.http.routers.learn-auth-client-prod.rule=Host(`${WEBSITE_DOMAIN}`) && PathPrefix(`/`)
+      - traefik.http.services.learn-auth-client-prod.loadbalancer.server.port=5173
