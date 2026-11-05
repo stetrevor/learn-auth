@@ -7,11 +7,11 @@ services:
     profiles:
       - prod
     environment:
-      APP_NAME: ${APP_NAME}
-      API_DOMAIN: ${API_DOMAIN}
-      WEBSITE_DOMAIN: ${WEBSITE_DOMAIN}
-      SUPERTOKENS_API_KEY: ${SUPERTOKENS_API_KEY}
-      SUPERTOKENS_CONNECTION_URI: ${SUPERTOKENS_CONNECTION_URI}
+      - SUPERTOKENS_APP_NAME
+      - SUPERTOKENS_AUTHN_SERVICE_ORIGIN
+      - SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
+      - SUPERTOKENS_API_KEY
+      - SUPERTOKENS_CONNECTION_URI
     depends_on:
       - supertokens-core-prod
     labels:
@@ -21,3 +21,5 @@ services:
     networks:
       - proxy
       - internal
+    env_file:
+      - .env.prod

@@ -5,9 +5,13 @@ from supertokens_python.recipe import emailpassword, session, dashboard
 
 init(
     app_info=InputAppInfo(
-        app_name=os.environ.get("APP_NAME"),  # Your app name
-        api_domain=os.environ.get("API_DOMAIN"),  # Your FastAPI URL
-        website_domain=os.environ.get("WEBSITE_DOMAIN"),  # Your React URL
+        app_name=os.environ.get("SUPERTOKENS_APP_NAME"),  # Your app name
+        api_domain=os.environ.get(
+            "SUPERTOKENS_AUTHN_SERVICE_ORIGIN"
+        ),  # Your FastAPI URL
+        website_domain=os.environ.get(
+            "SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN"
+        ),  # Your React URL
         api_base_path="/auth",
         website_base_path="/auth",  # The base path for the website
     ),
