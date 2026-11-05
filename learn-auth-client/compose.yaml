@@ -16,13 +16,12 @@ services:
     profiles:
       - dev
     environment:
-      VITE_APP_NAME: ${APP_NAME}
-      VITE_API_DOMAIN: ${API_DOMAIN}
-      VITE_WEBSITE_DOMAIN: ${WEBSITE_DOMAIN}
-      VITE_AUTHN_SERVICE_HOST: ${AUTHN_SERVICE_HOST}
+      - VITE_SUPERTOKENS_APP_NAME
+      - VITE_SUPERTOKENS_AUTHN_SERVICE_ORIGIN
+      - VITE_SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
     labels:
       - traefik.enable=true
-      - traefik.http.routers.learn-auth-client-prod.rule=Host(`${WEBSITE_HOST}`) && PathPrefix(`/`)
+      - traefik.http.routers.learn-auth-client-prod.rule=Host(`${LEARN_AUTH_CLIENT_HOST}`)
       - traefik.http.services.learn-auth-client-prod.loadbalancer.server.port=5173
     networks:
       - proxy
