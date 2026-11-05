@@ -7,3 +7,11 @@ include:
 volumes:
   pgdata-dev:
     name: pgdata-dev
+
+networks:
+  proxy:
+    name: proxy
+    driver: bridge
+  internal:
+    name: internal
+    driver: bridge

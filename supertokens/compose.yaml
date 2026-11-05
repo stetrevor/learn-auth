@@ -7,10 +7,14 @@ services:
     profiles:
       - dev
     depends_on:
-      - postgres-db-dev
+      postgres-db-dev:
+        condition: service_healthy
+
+    networks:
+      - internal
 
   postgres-db-dev:
-    image: postgres:latest
+    image: postgres:16
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -24,3 +28,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+      start_period: 30s
+    networks:
+      - internal

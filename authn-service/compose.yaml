@@ -25,6 +25,9 @@ services:
       - supertokens-core-dev
     labels:
       - traefik.enable=true
-      - traefik.http.routers.authn-service-dev.rule=Host(`${API_DOMAIN}`) && (PathPrefix(`/auth`) || PathPrefix(`/api/test-connection`))
+      - traefik.http.routers.authn-service-dev.rule=Host(`${API_HOST}`) && (PathPrefix(`/auth`) || PathPrefix(`/api/test-connection`))
       - traefik.http.routers.authn-service-dev.entrypoints=web
       - traefik.http.services.authn-service-dev.loadbalancer.server.port=8000
+    networks:
+      - proxy
+      - internal

@@ -6,6 +6,8 @@ services:
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false # Only route containers with traefik.enable=true
       - --entrypoints.web.address=:80
+      - --providers.docker.network=proxy
+
     volumes:
       # Allows Traefik to listen to Docker events for dynamic routing
       - /var/run/docker.sock:/var/run/docker.sock

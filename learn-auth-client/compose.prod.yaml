@@ -15,5 +15,5 @@ services:
       - proxy
     labels:
       - traefik.enable=true
-      - traefik.http.routers.learn-auth-client-prod.rule=Host(`${WEBSITE_DOMAIN}`) && PathPrefix(`/`)
+      - traefik.http.routers.learn-auth-client-prod.rule=Host(`${WEBSITE_HOST}`) && PathPrefix(`/`)
       - traefik.http.services.learn-auth-client-prod.loadbalancer.server.port=8080
