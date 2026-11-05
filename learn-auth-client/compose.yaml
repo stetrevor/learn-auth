@@ -19,6 +19,7 @@ services:
       VITE_APP_NAME: ${APP_NAME}
       VITE_API_DOMAIN: ${API_DOMAIN}
       VITE_WEBSITE_DOMAIN: ${WEBSITE_DOMAIN}
+      VITE_AUTHN_SERVICE_HOST: ${AUTHN_SERVICE_HOST}
     labels:
       - traefik.enable=true
       - traefik.http.routers.learn-auth-client-prod.rule=Host(`${WEBSITE_HOST}`) && PathPrefix(`/`)

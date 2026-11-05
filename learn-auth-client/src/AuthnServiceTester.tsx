@@ -1,13 +1,15 @@
 import { useState } from "react";
 // REMOVE this line: import Session from "supertokens-auth-react/recipe/session";
 
+console.log("VITE_AUTHN_SERVICE_HOST:", import.meta.env.VITE_AUTHN_SERVICE_HOST);
+
 export function AuthnServiceTester() {
   const [apiResponse, setApiResponse] = useState("No call made yet.");
 
   async function fetchProtectedData() {
     try {
       // Just use the standard browser fetch
-      const response = await fetch("/api/test-connection");
+      const response = await fetch("http://" + import.meta.env.VITE_AUTHN_SERVICE_HOST + "/api/test-connection");
 
       if (response.ok) {
         const data = await response.json();

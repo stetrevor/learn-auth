@@ -2,7 +2,8 @@ services:
   traefik-dev:
     image: traefik:latest
     command:
-      - --api.insecure=true # Enables the Traefik dashboard
+      - --api.insecure=false # Enables the Traefik dashboard
+      - --api.dashboard=true # Enables the Traefik dashboard
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false # Only route containers with traefik.enable=true
       - --entrypoints.web.address=:80
@@ -13,6 +14,9 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 80:80
-      - 8080:8080
     profiles:
       - dev
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.dashboard.rule=Host(`dashboard.traefik.learn-auth.localhost`)
+      - traefik.http.routers.dashboard.service=api@internal

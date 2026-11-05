@@ -16,7 +16,7 @@ services:
       - supertokens-core-prod
     labels:
       - traefik.enable=true
-      - traefik.http.routers.authn-service-prod.rule=Host(`${API_HOST}`) && (PathPrefix(`/auth`) || PathPrefix(`/api/test-connection`))
+      - traefik.http.routers.authn-service-prod.rule=Host(`${AUTHN_SERVICE_HOST}`)
       - traefik.http.services.authn-service-prod.loadbalancer.server.port=8000
     networks:
       - proxy

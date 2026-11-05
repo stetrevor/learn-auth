@@ -18,9 +18,9 @@ app.add_middleware(
     allow_origins=[
         os.getenv("WEBSITE_DOMAIN"),
     ],  # Must match website_domain exactly
-    allow_origin_regex=os.getenv(
-        "CORS_ALLOW_ORIGIN_REGEX"
-    ),  # Optional: Use regex for more flexible matching
+    # allow_origin_regex=os.getenv(
+    #     "CORS_ALLOW_ORIGIN_REGEX", r"^https?:\/\/learn-auth\.localhost(:\d+)?$"
+    # ),  # Optional: Use regex for more flexible matching
     allow_credentials=True,
     allow_methods=["GET", "PUT", "POST", "DELETE", "OPTIONS", "PATCH"],
     allow_headers=["Content-Type"] + get_all_cors_headers(),
@@ -29,7 +29,10 @@ app.add_middleware(
 
 @app.get("/")
 async def root():
-    return {"message": "Hello World!!!!!!!!!!"}
+    return {
+        "WEBSITE_DOMAIN": os.getenv("WEBSITE_DOMAIN"),
+        "CORS_ALLOW_ORIGIN_REGEX": os.getenv("CORS_ALLOW_ORIGIN_REGEX"),
+    }
 
 
 @app.get("/api/test-connection")

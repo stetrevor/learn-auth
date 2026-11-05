@@ -12,6 +12,8 @@ networks:
   proxy:
     name: proxy
     driver: bridge
+    external: true
   internal:
     name: internal
     driver: bridge
+    external: true
