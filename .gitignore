@@ -3,3 +3,28 @@
 .DS_Store
 
 !.env.example
+
+# Local .terraform directories (contains provider binaries and modules)
+**/.terraform/*
+
+# .tfstate files contain sensitive environment data and resources
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Exclude all variable files as they may contain secrets
+*.tfvars
+*.tfvars.json
+
+# Ignore override files as they are meant for local testing only
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Include override files for the CLI config
+.terraformrc
+terraform.rc
