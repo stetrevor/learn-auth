@@ -20,7 +20,7 @@ services:
       - VITE_SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
     labels:
       - traefik.enable=true
-      - traefik.http.routers.learn-auth-client-prod.rule=Host(`${LEARN_AUTH_CLIENT_HOST}`)
-      - traefik.http.services.learn-auth-client-prod.loadbalancer.server.port=5173
+      - traefik.http.routers.learn-auth-client.rule=Host(`${LEARN_AUTH_CLIENT_HOST}`)
+      - traefik.http.services.learn-auth-client.loadbalancer.server.port=5173
     networks:
       - proxy

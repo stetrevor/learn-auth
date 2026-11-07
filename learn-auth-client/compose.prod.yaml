@@ -1,5 +1,5 @@
 services:
-  learn-auth-client-prod:
+  learn-auth-client:
     build:
       context: .
       dockerfile: Dockerfile
@@ -9,11 +9,11 @@ services:
         - VITE_SUPERTOKENS_AUTHN_SERVICE_ORIGIN
         - VITE_SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
 
-    image: learn-auth/learn-auth-client-prod
+    image: learn-auth/learn-auth-client
 
     networks:
       - proxy
     labels:
       - traefik.enable=true
-      - traefik.http.routers.learn-auth-client-prod.rule=Host(`${LEARN_AUTH_CLIENT_HOST}`)
-      - traefik.http.services.learn-auth-client-prod.loadbalancer.server.port=8080
+      - traefik.http.routers.learn-auth-client.rule=Host(`${LEARN_AUTH_CLIENT_HOST}`)
+      - traefik.http.services.learn-auth-client.loadbalancer.server.port=8080

@@ -1,5 +1,5 @@
 services:
-  traefik-prod:
+  traefik:
     image: traefik:latest
     restart: unless-stopped
     security_opt:
