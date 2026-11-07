@@ -8,8 +8,6 @@ services:
     networks:
       - proxy
 
-    env_file:
-      - .env.prod
     environment:
       - CF_DNS_API_TOKEN
     command:

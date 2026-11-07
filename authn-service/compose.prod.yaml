@@ -20,5 +20,3 @@ services:
     networks:
       - proxy
       - internal
-    env_file:
-      - .env.prod

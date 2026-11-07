@@ -17,5 +17,3 @@ services:
       - traefik.enable=true
       - traefik.http.routers.learn-auth-client-prod.rule=Host(`${LEARN_AUTH_CLIENT_HOST}`)
       - traefik.http.services.learn-auth-client-prod.loadbalancer.server.port=8080
-    env_file:
-      - .env.prod
