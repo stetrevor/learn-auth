@@ -10,8 +10,7 @@ services:
         - VITE_SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
 
     image: learn-auth/learn-auth-client-prod
-    profiles:
-      - prod
+
     networks:
       - proxy
     labels:

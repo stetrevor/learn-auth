@@ -28,3 +28,5 @@ override.tf.json
 # Include override files for the CLI config
 .terraformrc
 terraform.rc
+
+env.yaml

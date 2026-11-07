@@ -4,8 +4,7 @@ services:
     environment:
       - POSTGRESQL_CONNECTION_URI
       - API_KEYS
-    profiles:
-      - dev
+
     depends_on:
       postgres-db-dev:
         condition: service_healthy
@@ -19,8 +18,7 @@ services:
       - POSTGRES_USER
       - POSTGRES_PASSWORD
       - POSTGRES_DB
-    profiles:
-      - dev
+
     volumes:
       - pgdata-dev:/var/lib/postgresql/data
     healthcheck:

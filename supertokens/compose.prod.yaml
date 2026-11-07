@@ -4,8 +4,7 @@ services:
     environment:
       - POSTGRESQL_CONNECTION_URI
       - API_KEYS
-    profiles:
-      - prod
+
     depends_on:
       postgres-db-prod:
         condition: service_healthy
@@ -20,8 +19,7 @@ services:
       - POSTGRES_USER
       - POSTGRES_PASSWORD
       - POSTGRES_DB
-    profiles:
-      - prod
+
     volumes:
       - pgdata-prod:/var/lib/postgresql/data
     networks:

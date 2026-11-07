@@ -13,8 +13,7 @@ services:
           target: /app
         - action: rebuild
           path: ./pyproject.toml
-    profiles:
-      - dev
+
     environment:
       - SUPERTOKENS_APP_NAME
       - SUPERTOKENS_AUTHN_SERVICE_ORIGIN

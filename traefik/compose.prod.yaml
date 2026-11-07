@@ -50,8 +50,5 @@ services:
       - traefik.http.middlewares.dashboard-auth.basicauth.users=admin:${TRAEFIK_DASHBOARD_PASSWORD_HASH}
       - traefik.http.routers.dashboard.middlewares=dashboard-auth@docker
 
-    profiles:
-      - prod
-
 volumes:
   traefik_ssl:

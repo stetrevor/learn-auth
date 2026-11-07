@@ -14,8 +14,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
       - 80:80
-    profiles:
-      - dev
+
     labels:
       - traefik.enable=true
       - traefik.http.routers.dashboard.rule=Host(`${TRAEFIK_DASHBOARD_HOST}`)

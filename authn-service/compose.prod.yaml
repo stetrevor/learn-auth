@@ -4,8 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    profiles:
-      - prod
+
     environment:
       - SUPERTOKENS_APP_NAME
       - SUPERTOKENS_AUTHN_SERVICE_ORIGIN

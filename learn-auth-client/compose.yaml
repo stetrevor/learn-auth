@@ -13,8 +13,7 @@ services:
           path: package.json
         - action: rebuild
           path: package-lock.json
-    profiles:
-      - dev
+
     environment:
       - VITE_SUPERTOKENS_APP_NAME
       - VITE_SUPERTOKENS_AUTHN_SERVICE_ORIGIN
