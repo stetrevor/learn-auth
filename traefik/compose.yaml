@@ -1,5 +1,5 @@
 services:
-  traefik-dev:
+  traefik:
     image: traefik:latest
     command:
       - --api.insecure=false # Enables the Traefik dashboard

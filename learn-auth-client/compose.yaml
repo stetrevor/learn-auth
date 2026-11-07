@@ -1,9 +1,9 @@
 services:
-  learn-auth-client-dev:
+  learn-auth-client:
     build:
       context: .
       target: dev
-    image: learn-auth/learn-auth-client-dev
+    image: learn-auth/learn-auth-client
     develop:
       watch:
         - action: sync
