@@ -8,6 +8,43 @@ terraform {
   }
 }
 
+provider "cloudflare" {}
+
+variable "cloudflare_zone_id" {
+  type        = string
+  description = "Zone ID for trevorops.dev"
+}
+
+# Root A record pointing to the EC2 instance
+resource "cloudflare_record" "learn_auth" {
+  zone_id = var.cloudflare_zone_id
+  name    = "learn-auth"
+  content = aws_instance.app_server.public_ip
+  type    = "A"
+  proxied = false
+  ttl     = 1
+}
+
+# Backend CNAME
+resource "cloudflare_record" "authn_service" {
+  zone_id = var.cloudflare_zone_id
+  name    = "authn-service.learn-auth"
+  content = "learn-auth.trevorops.dev"
+  type    = "CNAME"
+  proxied = false
+  ttl     = 1
+}
+
+# Traefik Dashboard CNAME
+resource "cloudflare_record" "dashboard" {
+  zone_id = var.cloudflare_zone_id
+  name    = "dashboard.traefik.learn-auth"
+  content = "learn-auth.trevorops.dev"
+  type    = "CNAME"
+  proxied = false
+  ttl     = 1
+}
+
 provider "aws" {
   region  = var.aws_region
   profile = "learn-auth"
