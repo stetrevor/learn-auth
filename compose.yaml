@@ -4,10 +4,6 @@ include:
   - supertokens/compose.yaml
   - traefik/compose.yaml
 
-volumes:
-  pgdata:
-    name: pgdata
-
 networks:
   proxy:
     name: proxy

@@ -11,7 +11,3 @@ networks:
   internal:
     name: internal
     driver: bridge
-
-volumes:
-  pgdata-prod:
-    name: pgdata-prod
