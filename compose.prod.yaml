@@ -13,5 +13,5 @@ networks:
     driver: bridge
 
 volumes:
-  pgdata:
-    name: pgdata
+  pgdata-prod:
+    name: pgdata-prod
