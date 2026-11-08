@@ -1,6 +1,6 @@
 services:
   authn-service:
-    image: learn-auth/authn-service
+    image: learn-auth/authn-service-dev
     build:
       context: .
       dockerfile: Dockerfile

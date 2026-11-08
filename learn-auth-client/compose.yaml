@@ -3,7 +3,7 @@ services:
     build:
       context: .
       target: dev
-    image: learn-auth/learn-auth-client
+    image: learn-auth/learn-auth-client-dev
     develop:
       watch:
         - action: sync
