@@ -5,8 +5,8 @@ include:
   - traefik/compose.prod.yaml
 
 networks:
-  proxy:
-    name: proxy
+  external:
+    name: external
     driver: bridge
   internal:
     name: internal

@@ -1,12 +1,13 @@
 include:
   - learn-auth-client/compose.yaml
   - authn-service/compose.yaml
+  - note-service/compose.yaml
   - supertokens/compose.yaml
   - traefik/compose.yaml
 
 networks:
-  proxy:
-    name: proxy
+  external:
+    name: external
     driver: bridge
   internal:
     name: internal
