@@ -15,6 +15,7 @@ services:
           path: ./pyproject.toml
 
     environment:
+      - LEARN_AUTH_CLIENT_ORIGIN
       - SUPERTOKENS_APP_NAME
       - SUPERTOKENS_AUTHN_SERVICE_ORIGIN
       - SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
@@ -22,7 +23,6 @@ services:
       - SUPERTOKENS_CONNECTION_URI
       - COOKIE_DOMAIN
       - COOKIE_SECURE
-      - LEARN_AUTH_CLIENT_ORIGIN
     depends_on:
       - supertokens-core
     labels:

@@ -4,13 +4,18 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        - LEARN_AUTH_CLIENT_ORIGIN
+        - SUPERTOKENS_APP_NAME
+        - SUPERTOKENS_AUTHN_SERVICE_ORIGIN
+        - SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
+        - SUPERTOKENS_CONNECTION_URI
+        - SUPERTOKENS_API_KEY
+        - COOKIE_DOMAIN
+        - COOKIE_SECURE
 
     environment:
-      - SUPERTOKENS_APP_NAME
-      - SUPERTOKENS_AUTHN_SERVICE_ORIGIN
-      - SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
-      - SUPERTOKENS_API_KEY
-      - SUPERTOKENS_CONNECTION_URI
+      <<: *vars
     depends_on:
       - supertokens-core
     labels:

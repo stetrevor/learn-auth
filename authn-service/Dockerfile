@@ -29,7 +29,18 @@ COPY . /app
 
 EXPOSE 8000
 
-# Run the application
-# CMD ["/app/.venv/bin/docker-fastapi"]
+ARG LEARN_AUTH_CLIENT_ORIGIN
+ARG SUPERTOKENS_APP_NAME
+ARG SUPERTOKENS_AUTHN_SERVICE_ORIGIN
+ARG SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
+ARG SUPERTOKENS_CONNECTION_URI
+ARG SUPERTOKENS_API_KEY
+ARG COOKIE_DOMAIN
+ARG COOKIE_SECURE
+
+# Fail fast at build time: executes Settings() validation
+# Build halts with exit code 1 if required variables are missing
+RUN /app/.venv/bin/python -c "from main import settings; print('Production config validated.')"
+
 # Run the application.
 CMD ["/app/.venv/bin/fastapi", "run", "/app/main.py", "--port", "8000", "--host", "0.0.0.0"]
