@@ -2,16 +2,21 @@ services:
   traefik:
     image: traefik:latest
     command:
+      - --entrypoints.web.address=:80
+
       - --api.insecure=false # Enables the Traefik dashboard
       - --api.dashboard=true # Enables the Traefik dashboard
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false # Only route containers with traefik.enable=true
-      - --entrypoints.web.address=:80
       - --providers.docker.network=external
+
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.file.watch=true
 
     volumes:
       # Allows Traefik to listen to Docker events for dynamic routing
       - /var/run/docker.sock:/var/run/docker.sock
+      - ./dynamic:/etc/traefik/dynamic:ro
     ports:
       - 80:80
 

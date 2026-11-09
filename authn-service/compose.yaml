@@ -31,11 +31,6 @@ services:
       - traefik.http.routers.authn-service.entrypoints=web
       - traefik.http.services.authn-service.loadbalancer.server.port=8000
 
-      # ForwardAuth Middleware for Traefik
-      # - traefik.http.routers.authn-service.middlewares=authn-service-forward-auth
-      - traefik.http.middlewares.authn-service-forward-auth.forwardauth.address=http://authn-service:8000/auth/verify-session
-      - traefik.http.middlewares.authn-service-forward-auth.forwardauth.trustForwardHeader=true
-      - traefik.http.middlewares.authn-service-forward-auth.forwardauth.authResponseHeaders=X-Authenticated-User-Id
     networks:
       - external
       - internal
