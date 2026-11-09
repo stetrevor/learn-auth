@@ -3,26 +3,28 @@ import os
 from supertokens_python import InputAppInfo, SupertokensConfig, init
 from supertokens_python.recipe import emailpassword, session, dashboard
 
+from settings import settings
+
 init(
     app_info=InputAppInfo(
-        app_name=os.environ.get("SUPERTOKENS_APP_NAME"),  # Your app name
-        api_domain=os.environ.get(
-            "SUPERTOKENS_AUTHN_SERVICE_ORIGIN"
-        ),  # Your FastAPI URL
-        website_domain=os.environ.get(
-            "SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN"
-        ),  # Your React URL
+        app_name=settings.supertokens_app_name,  # Your app name
+        api_domain=settings.supertokens_authn_service_origin,  # Your FastAPI URL
+        website_domain=settings.supertokens_learn_auth_client_origin,
         api_base_path="/auth",
         website_base_path="/auth",  # The base path for the website
     ),
     supertokens_config=SupertokensConfig(
         # Using the environment variables from your .env
-        connection_uri=os.environ.get("SUPERTOKENS_CONNECTION_URI"),
-        api_key=os.environ.get("SUPERTOKENS_API_KEY"),
+        connection_uri=settings.supertokens_connection_uri,
+        api_key=settings.supertokens_api_key,
     ),
     framework="fastapi",
     recipe_list=[
-        session.init(),
+        session.init(
+            cookie_domain=settings.cookie_domain,
+            cookie_same_site="lax",
+            cookie_secure=settings.cookie_secure == "true",
+        ),  # Initializes session management
         emailpassword.init(),  # Or thirdpartyemailpassword, etc.
         dashboard.init(),
     ],
