@@ -18,9 +18,11 @@ services:
       - VITE_SUPERTOKENS_APP_NAME
       - VITE_SUPERTOKENS_AUTHN_SERVICE_ORIGIN
       - VITE_SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
+      - VITE_NOTE_SERVICE_ORIGIN
+      - VITE_COOKIE_DOMAIN
     labels:
       - traefik.enable=true
       - traefik.http.routers.learn-auth-client.rule=Host(`${LEARN_AUTH_CLIENT_HOST}`)
       - traefik.http.services.learn-auth-client.loadbalancer.server.port=5173
     networks:
-      - proxy
+      - external

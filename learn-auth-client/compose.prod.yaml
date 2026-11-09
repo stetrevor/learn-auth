@@ -8,11 +8,13 @@ services:
         - VITE_SUPERTOKENS_APP_NAME
         - VITE_SUPERTOKENS_AUTHN_SERVICE_ORIGIN
         - VITE_SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
+        - VITE_COOKIE_DOMAIN
+        - VITE_NOTE_SERVICE_ORIGIN
 
     image: learn-auth/learn-auth-client
 
     networks:
-      - proxy
+      - external
     labels:
       - traefik.enable=true
       - traefik.http.routers.learn-auth-client.rule=Host(`${LEARN_AUTH_CLIENT_HOST}`)
