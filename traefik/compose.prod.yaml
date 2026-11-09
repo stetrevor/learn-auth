@@ -6,7 +6,7 @@ services:
       - no-new-privileges:true
 
     networks:
-      - proxy
+      - external
 
     environment:
       - CF_DNS_API_TOKEN
@@ -30,7 +30,7 @@ services:
       - --api.dashboard=true # Enables the Traefik dashboard
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false # Only route containers with traefik.enable=true
-      - --providers.docker.network=proxy
+      - --providers.docker.network=external
       - --log.level=INFO
 
     volumes:

@@ -7,7 +7,7 @@ services:
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false # Only route containers with traefik.enable=true
       - --entrypoints.web.address=:80
-      - --providers.docker.network=proxy
+      - --providers.docker.network=external
 
     volumes:
       # Allows Traefik to listen to Docker events for dynamic routing
@@ -19,3 +19,6 @@ services:
       - traefik.enable=true
       - traefik.http.routers.dashboard.rule=Host(`${TRAEFIK_DASHBOARD_HOST}`)
       - traefik.http.routers.dashboard.service=api@internal
+
+    networks:
+      - external
