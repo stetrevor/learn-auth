@@ -304,3 +304,11 @@ services:
      # OR with an environment file
      docker run -p 8000:8000 --env-file .env.prod authn-service:latest
      ```
+
+# How to fix `npm ci` error in Dockerfile?
+
+In your node app folder:
+
+```sh
+docker run --rm -v (pwd):/app -w /app dhi.io/node:24-alpine3.21-dev npm install --package-lock-only
+```
