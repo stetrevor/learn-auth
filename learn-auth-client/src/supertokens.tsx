@@ -21,7 +21,7 @@ export const stConfig = {
     EmailPassword.init(),
     // Session management is mandatory and must be included
     Session.init({
-      cookieDomain: env.VITE_COOKIE_DOMAIN,
+      sessionTokenBackendDomain: env.VITE_COOKIE_DOMAIN,
     }),
   ],
 }

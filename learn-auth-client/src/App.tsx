@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Routes, Route, useNavigate } from "react-router";
 import { canHandleRoute, getRoutingComponent } from "supertokens-auth-react/ui";
 import { EmailPasswordPreBuiltUI } from "supertokens-auth-react/recipe/emailpassword/prebuiltui";
-import { SessionAuth, useSessionContext } from "supertokens-auth-react/recipe/session";
+import { useSessionContext } from "supertokens-auth-react/recipe/session";
 import { signOut } from "supertokens-auth-react/recipe/session";
 import { Dialog, Transition } from "@headlessui/react";
 import { Fragment } from "react";
@@ -18,10 +18,6 @@ import {
 } from "lucide-react";
 
 import { env } from "./env";
-
-function authnServiceUrl(path: string) {
-  return `${env.VITE_SUPERTOKENS_AUTHN_SERVICE_ORIGIN}${path}`;
-}
 
 function noteServiceUrl(path: string) {
   return `${env.VITE_NOTE_SERVICE_ORIGIN}${path}`;
@@ -76,11 +72,12 @@ function NotesDashboard() {
     }
   };
 
+  const doesSessionExist = !session.loading && session.doesSessionExist
   useEffect(() => {
-    if (!session.loading && session.doesSessionExist) {
+    if (doesSessionExist) {
       fetchNotes();
     }
-  }, [session.loading, session.doesSessionExist]);
+  }, [doesSessionExist]);
 
   // Open modal for Create or Update
   const openModal = (note?: Note) => {
