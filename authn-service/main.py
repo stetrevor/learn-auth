@@ -26,19 +26,6 @@ app.add_middleware(
 )
 
 
-@app.get("/api/test-connection")
-async def test_connection(session: SessionContainer = Depends(verify_session())):
-    # If the code reaches here, the user is fully authenticated
-    user_id = session.get_user_id()
-
-    return {
-        "status": "success",
-        "message": "You successfully hit a protected backend route!",
-        "supertokens_user_id": user_id,
-        "LEARN_AUTH_CLIENT_ORIGIN": settings.learn_auth_client_origin,
-    }
-
-
 @app.get("/auth/verify-session")
 async def verify_session_probe(
     response: Response, session: SessionContainer = Depends(verify_session())
