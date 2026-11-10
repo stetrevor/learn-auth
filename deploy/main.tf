@@ -225,11 +225,20 @@ resource "aws_instance" "app_server" {
               systemctl enable --now docker
               usermod -aG docker ec2-user
 
-              # Install Docker Compose Plugin globally
+              # Install Docker Compose & Buildx Plugins globally
               DOCKER_CONFIG=/usr/local/lib/docker/cli-plugins
               mkdir -p $DOCKER_CONFIG
+
+              ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
+
+              # Latest Docker Compose
               curl -sSL "https://github.com/docker/compose/releases/latest/download/docker-compose-linux-$(uname -m)" -o $DOCKER_CONFIG/docker-compose
               chmod +x $DOCKER_CONFIG/docker-compose
+
+              # Latest Docker Buildx
+              BUILDX_URL=$(curl -s https://api.github.com/repos/docker/buildx/releases/latest | grep "browser_download_url.*linux-$ARCH\"" | cut -d '"' -f 4)
+              curl -sSL "$BUILDX_URL" -o $DOCKER_CONFIG/docker-buildx
+              chmod +x $DOCKER_CONFIG/docker-buildx
               EOF
 
   tags = {
