@@ -22,6 +22,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 FROM dhi.io/python:3.13
 
+WORKDIR /app
+
 # Copy the environment, but not the source code
 COPY --from=builder /app/.venv /app/.venv
 
@@ -35,9 +37,8 @@ ARG LEARN_AUTH_CLIENT_ORIGIN
 ARG POSTGRES_USER
 ARG POSTGRES_PASSWORD
 
-# Fail fast at build time: executes Settings() validation
-# Build halts with exit code 1 if required variables are missing
-RUN /app/.venv/bin/python -c "from settings import settings; print('Production config validated.')"
+# Fail fast at build time using exec-form (bypasses missing /bin/sh)
+RUN ["/app/.venv/bin/python", "-c", "from settings import settings; print('Production config validated.')"]
 
 # Run the application
 # CMD ["/app/.venv/bin/docker-fastapi"]

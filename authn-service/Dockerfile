@@ -22,6 +22,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 FROM dhi.io/python:3.13
 
+WORKDIR /app
+
 # Copy the environment, but not the source code
 COPY --from=builder /app/.venv /app/.venv
 
@@ -40,7 +42,7 @@ ARG COOKIE_SECURE
 
 # Fail fast at build time: executes Settings() validation
 # Build halts with exit code 1 if required variables are missing
-RUN /app/.venv/bin/python -c "from settings import settings; print('Production config validated.')"
+RUN ["/app/.venv/bin/python", "-c", "from settings import settings; print('Production config validated.')"]
 
 # Run the application.
 CMD ["/app/.venv/bin/fastapi", "run", "/app/main.py", "--port", "8000", "--host", "0.0.0.0"]
