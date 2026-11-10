@@ -5,19 +5,33 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 5.0"
     }
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "~> 5.0"
+    }
   }
 }
 
-provider "cloudflare" {}
-
-variable "cloudflare_zone_id" {
+variable "cloudflare_api_token" {
   type        = string
-  description = "Zone ID for trevorops.dev"
+  description = "Cloudflare API token with DNS edit permissions"
+  sensitive   = true
 }
 
-# Root A record pointing to the EC2 instance
-resource "cloudflare_record" "learn_auth" {
-  zone_id = var.cloudflare_zone_id
+provider "cloudflare" {
+  api_token = var.cloudflare_api_token
+}
+
+data "cloudflare_zone" "main" {
+  filter = {
+    name = "trevorops.dev"
+  }
+}
+
+# Primary A record pointing to the EC2 public IP
+# Resolves to: learn-auth.trevorops.dev
+resource "cloudflare_dns_record" "learn_auth" {
+  zone_id = data.cloudflare_zone.main.zone_id
   name    = "learn-auth"
   content = aws_instance.app_server.public_ip
   type    = "A"
@@ -25,10 +39,22 @@ resource "cloudflare_record" "learn_auth" {
   ttl     = 1
 }
 
-# Backend CNAME
-resource "cloudflare_record" "authn_service" {
-  zone_id = var.cloudflare_zone_id
-  name    = "authn-service.learn-auth"
+# Auth Service CNAME
+# Resolves to: authn-service.trevorops.dev
+resource "cloudflare_dns_record" "authn_service" {
+  zone_id = data.cloudflare_zone.main.zone_id
+  name    = "authn-service"
+  content = "learn-auth.trevorops.dev"
+  type    = "CNAME"
+  proxied = false
+  ttl     = 1
+}
+
+# Note Service CNAME
+# Resolves to: note-service.trevorops.dev
+resource "cloudflare_dns_record" "note_service" {
+  zone_id = data.cloudflare_zone.main.zone_id
+  name    = "note-service"
   content = "learn-auth.trevorops.dev"
   type    = "CNAME"
   proxied = false
@@ -36,9 +62,10 @@ resource "cloudflare_record" "authn_service" {
 }
 
 # Traefik Dashboard CNAME
-resource "cloudflare_record" "dashboard" {
-  zone_id = var.cloudflare_zone_id
-  name    = "dashboard.traefik.learn-auth"
+# Resolves to: traefik.trevorops.dev
+resource "cloudflare_dns_record" "dashboard" {
+  zone_id = data.cloudflare_zone.main.zone_id
+  name    = "traefik"
   content = "learn-auth.trevorops.dev"
   type    = "CNAME"
   proxied = false
