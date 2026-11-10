@@ -8,8 +8,9 @@ from cerbos.sdk.model import Principal, Resource
 from database import get_db
 from models import Note
 
-CERBOS_HOST = os.getenv("CERBOS_HOST", "http://cerbos:3592")
-cerbos_client = AsyncCerbosClient(CERBOS_HOST, tls_verify=False)
+from settings import settings
+
+cerbos_client = AsyncCerbosClient(settings.cerbos_host, tls_verify=False)
 
 
 class RequireNotePermission:

@@ -1,5 +1,6 @@
 from typing import Annotated
 
+from contextlib import asynccontextmanager
 from authz import RequireNotePermission, cerbos_client
 from database import Base, engine, get_db
 from fastapi import Depends, FastAPI, Header, HTTPException, status
@@ -10,7 +11,18 @@ from settings import settings
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Create database tables on startup
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    yield
+
+    await engine.dispose()
+
+
+app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

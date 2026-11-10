@@ -5,6 +5,7 @@ include:
   - supertokens/compose.yaml
   - postgres/compose.yaml
   - traefik/compose.yaml
+  - cerbos/compose.yaml
 
 networks:
   external:
