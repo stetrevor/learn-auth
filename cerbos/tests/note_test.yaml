@@ -1,0 +1,70 @@
+---
+name: "Note Resource Policy Test Suite"
+description: "Verifies ownership and visibility rules for note resources"
+
+principals:
+  alice:
+    id: "usr_alice"
+    roles: ["user"]
+
+  bob:
+    id: "usr_bob"
+    roles: ["user"]
+
+resources:
+  alice_private_note:
+    kind: "note"
+    id: "note_1"
+    attr:
+      author_id: "usr_alice"
+      is_public: false
+
+  alice_public_note:
+    kind: "note"
+    id: "note_2"
+    attr:
+      author_id: "usr_alice"
+      is_public: true
+
+tests:
+  - name: "Alice (Owner) Operations"
+    input:
+      principals: ["alice"]
+      resources: ["alice_private_note", "alice_public_note"]
+      actions: ["create", "read", "update", "delete"]
+    expected:
+      - principal: "alice"
+        resource: "alice_private_note"
+        actions:
+          create: EFFECT_ALLOW
+          read: EFFECT_ALLOW
+          update: EFFECT_ALLOW
+          delete: EFFECT_ALLOW
+      - principal: "alice"
+        resource: "alice_public_note"
+        actions:
+          create: EFFECT_ALLOW
+          read: EFFECT_ALLOW
+          update: EFFECT_ALLOW
+          delete: EFFECT_ALLOW
+
+  - name: "Bob (Non-Owner) Access Control"
+    input:
+      principals: ["bob"]
+      resources: ["alice_private_note", "alice_public_note"]
+      actions: ["create", "read", "update", "delete"]
+    expected:
+      - principal: "bob"
+        resource: "alice_private_note"
+        actions:
+          create: EFFECT_ALLOW
+          read: EFFECT_DENY
+          update: EFFECT_DENY
+          delete: EFFECT_DENY
+      - principal: "bob"
+        resource: "alice_public_note"
+        actions:
+          create: EFFECT_ALLOW
+          read: EFFECT_ALLOW
+          update: EFFECT_DENY
+          delete: EFFECT_DENY

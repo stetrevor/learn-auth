@@ -4,6 +4,7 @@ services:
       - COOKIE_DOMAIN
       - COOKIE_SECURE
       - LEARN_AUTH_CLIENT_ORIGIN
+      - POSTGRES_CONNECTION_URI="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/notes"
     image: learn-auth/note-service-dev
     build:
       context: .
@@ -26,3 +27,6 @@ services:
       - traefik.http.routers.note-service.middlewares=authn-service-forward-auth@file
     networks:
       - external
+    depends_on:
+      postgres:
+        condition: service_healthy

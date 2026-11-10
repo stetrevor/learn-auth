@@ -3,6 +3,7 @@ include:
   - authn-service/compose.yaml
   - note-service/compose.yaml
   - supertokens/compose.yaml
+  - postgres/compose.yaml
   - traefik/compose.yaml
 
 networks:

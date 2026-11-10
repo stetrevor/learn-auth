@@ -1,0 +1,15 @@
+{
+    "yaml.schemas": {
+        "https://api.cerbos.dev/latest/cerbos/policy/v1/Policy.schema.json": [
+            "cerbos/policies/*.yaml",
+            "cerbos/policies/*.yml"
+        ],
+        "https://api.cerbos.dev/latest/cerbos/policy/v1/TestSuite.schema.json": [
+            "cerbos/tests/*_test.yaml",
+            "cerbos/tests/*_test.yml"
+        ]
+    },
+    "yaml.validate": true,
+    "yaml.hover": true,
+    "yaml.completion": true
+}
