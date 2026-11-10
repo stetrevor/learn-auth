@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      args:
+      args: &vars
         - LEARN_AUTH_CLIENT_ORIGIN
         - SUPERTOKENS_APP_NAME
         - SUPERTOKENS_AUTHN_SERVICE_ORIGIN
@@ -23,5 +23,5 @@ services:
       - traefik.http.routers.authn-service.rule=Host(`${AUTHN_SERVICE_HOST}`)
       - traefik.http.services.authn-service.loadbalancer.server.port=8000
     networks:
-      - proxy
+      - external
       - internal

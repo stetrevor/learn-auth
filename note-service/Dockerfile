@@ -29,6 +29,16 @@ COPY . /app
 
 EXPOSE 8000
 
+ARG COOKIE_DOMAIN
+ARG COOKIE_SECURE
+ARG LEARN_AUTH_CLIENT_ORIGIN
+ARG POSTGRES_USER
+ARG POSTGRES_PASSWORD
+
+# Fail fast at build time: executes Settings() validation
+# Build halts with exit code 1 if required variables are missing
+RUN /app/.venv/bin/python -c "from settings import settings; print('Production config validated.')"
+
 # Run the application
 # CMD ["/app/.venv/bin/docker-fastapi"]
 # Run the application.
