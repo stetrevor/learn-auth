@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Routes, Route, useNavigate } from "react-router";
+import { Routes, Route, useNavigate, useLocation } from "react-router";
 import { canHandleRoute, getRoutingComponent } from "supertokens-auth-react/ui";
 import { EmailPasswordPreBuiltUI } from "supertokens-auth-react/recipe/emailpassword/prebuiltui";
 import { useSessionContext } from "supertokens-auth-react/recipe/session";
@@ -364,6 +364,8 @@ function NotesDashboard() {
 }
 
 export default function App() {
+  useLocation();
+
   // Let SuperTokens intercept /auth and auth callbacks
   if (canHandleRoute([EmailPasswordPreBuiltUI])) {
     return getRoutingComponent([EmailPasswordPreBuiltUI]);
