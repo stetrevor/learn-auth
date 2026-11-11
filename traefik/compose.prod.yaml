@@ -28,15 +28,21 @@ services:
 
       - --api.insecure=false
       - --api.dashboard=true # Enables the Traefik dashboard
+
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false # Only route containers with traefik.enable=true
       - --providers.docker.network=external
+
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.file.watch=true
+
       - --log.level=INFO
 
     volumes:
       # Allows Traefik to listen to Docker events for dynamic routing
       - /var/run/docker.sock:/var/run/docker.sock
       - traefik_ssl:/data
+      - ./dynamic:/etc/traefik/dynamic:ro
     ports:
       - 80:80
       - 443:443
