@@ -6,4 +6,4 @@ http:
         trustForwardHeader: true
         authResponseHeaders:
           - "X-Authenticated-User-Id"
-        maxRequestBodyBytes: 1048576
+        maxResponseBodySize: 1048576
