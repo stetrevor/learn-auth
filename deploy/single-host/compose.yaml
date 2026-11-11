@@ -1,11 +1,11 @@
 include:
-  - learn-auth-client/compose.yaml
-  - authn-service/compose.yaml
-  - note-service/compose.yaml
-  - supertokens/compose.yaml
-  - postgres/compose.yaml
-  - traefik/compose.yaml
-  - cerbos/compose.yaml
+  - ../../apps/learn-auth-client/compose.yaml
+  - ../../apps/authn-service/compose.yaml
+  - ../../apps/note-service/compose.yaml
+  - ../../apps/supertokens/compose.yaml
+  - ../../apps/postgres/compose.yaml
+  - ../../apps/traefik/compose.yaml
+  - ../../apps/cerbos/compose.yaml
 
 networks:
   external:
