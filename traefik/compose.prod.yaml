@@ -15,12 +15,12 @@ services:
       - --entrypoints.web.http.redirections.entrypoint.to=websecure
       - --entrypoints.web.http.redirections.entrypoint.scheme=https
       - --entrypoints.web.http.redirections.entrypoint.permanent=true
-      - --entrypoints.web.http.aliasheaderstrategy=delete
+      - --entrypoints.web.http.aliasHeadersStrategy=delete
 
       - --entrypoints.websecure.address=:443
       - --entrypoints.websecure.http.tls=true
       - --entrypoints.websecure.asdefault=true
-      - --entrypoints.websecure.http.aliasheaderstrategy=delete
+      - --entrypoints.websecure.http.aliasHeadersStrategy=delete
 
       - --entrypoints.websecure.http.tls.certresolver=cloudflare
       - --certificatesresolvers.cloudflare.acme.email=${ACME_EMAIL}
