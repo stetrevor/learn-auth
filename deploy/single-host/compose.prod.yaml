@@ -1,10 +1,10 @@
 include:
-  - authn-service/compose.prod.yaml
-  - cerbos/compose.prod.yaml
-  - learn-auth-client/compose.prod.yaml
-  - note-service/compose.prod.yaml
-  - postgres/compose.prod.yaml
-  - supertokens/compose.prod.yaml
+  - ../../apps/authn-service/compose.prod.yaml
+  - ../../apps/cerbos/compose.prod.yaml
+  - ../../apps/learn-auth-client/compose.prod.yaml
+  - ../../apps/note-service/compose.prod.yaml
+  - ../../apps/postgres/compose.prod.yaml
+  - ../../apps/supertokens/compose.prod.yaml
   - traefik/compose.prod.yaml
 
 networks:
