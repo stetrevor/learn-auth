@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: supertokens-core
+  namespace: learn-auth
+  labels:
+    app: supertokens-core
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: supertokens-core
+  template:
+    metadata:
+      labels:
+        app: supertokens-core
+    spec:
+      containers:
+        - name: supertokens-core
+          image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
+          # match your compose tag
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3567
+              name: http
+          envFrom:
+            - secretRef:
+                name: supertokens-secret
+          readinessProbe:
+            httpGet:
+              path: /hello
+              port: 3567
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /hello
+              port: 3567
+            initialDelaySeconds: 15
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: supertokens-core
+  namespace: learn-auth
+spec:
+  type: ClusterIP
+  selector:
+    app: supertokens-core
+  ports:
+    - name: http
+      port: 3567
+      targetPort: 3567
