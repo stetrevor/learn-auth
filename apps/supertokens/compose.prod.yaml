@@ -5,8 +5,5 @@ services:
       - POSTGRESQL_CONNECTION_URI="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/supertokens"
       - API_KEYS
 
-    depends_on:
-      postgres:
-        condition: service_healthy
     networks:
       - internal

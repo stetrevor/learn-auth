@@ -7,6 +7,21 @@ include:
   - ../../apps/supertokens/compose.prod.yaml
   - traefik/compose.prod.yaml
 
+services:
+  authn-service:
+    depends_on:
+      - supertokens-core
+
+  note-service:
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  supertokens-core:
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 networks:
   external:
     name: external

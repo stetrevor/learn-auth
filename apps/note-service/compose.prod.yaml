@@ -28,6 +28,3 @@ services:
     networks:
       - external
       - internal
-    depends_on:
-      postgres:
-        condition: service_healthy

@@ -19,8 +19,7 @@ services:
 
     environment:
       <<: *vars
-    depends_on:
-      - supertokens-core
+
     labels:
       - traefik.enable=true
       - traefik.http.routers.authn-service.rule=Host(`${AUTHN_SERVICE_HOST}`)

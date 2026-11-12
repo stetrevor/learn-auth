@@ -23,8 +23,7 @@ services:
       - SUPERTOKENS_CONNECTION_URI
       - COOKIE_DOMAIN
       - COOKIE_SECURE
-    depends_on:
-      - supertokens-core
+
     labels:
       - traefik.enable=true
       - traefik.http.routers.authn-service.rule=Host(`${AUTHN_SERVICE_HOST}`)
