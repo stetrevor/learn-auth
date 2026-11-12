@@ -5,8 +5,8 @@ on:
         branches: [main]
         paths:
             - "apps/learn-auth-client/**"
-            - "deploy/cloud-native/cloudflare/**"
-            - ".github/workflows/deploy-cloudflare.yml"
+            - "deploy/cloud-native/web/cloudflare/**"
+            - ".github/workflows/web-cloudflare.yml"
     workflow_dispatch:
 
 jobs:
