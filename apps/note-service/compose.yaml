@@ -4,8 +4,11 @@ services:
       - COOKIE_DOMAIN
       - COOKIE_SECURE
       - LEARN_AUTH_CLIENT_ORIGIN
-      - POSTGRES_USER
-      - POSTGRES_PASSWORD
+      - POSTGRESQL_HOST
+      - POSTGRESQL_PORT
+      - POSTGRESQL_USER
+      - POSTGRESQL_PASSWORD
+      - POSTGRESQL_DATABASE_NAME_NOTE_SERVICE
     image: learn-auth/note-service-dev
     build:
       context: .
@@ -31,6 +34,3 @@ services:
       - traefik.http.services.note-service.loadbalancer.server.port=8000
 
       - traefik.http.routers.note-service.middlewares=authn-service-forward-auth@file
-    networks:
-      - external
-      - internal
