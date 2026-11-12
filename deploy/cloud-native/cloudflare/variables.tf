@@ -24,5 +24,5 @@ variable "subdomain_prefix" {
 variable "project_name" {
   type        = string
   description = "Name identifier for the Pages project"
-  default     = "notes-client"
+  default     = "trevorops-notes"
 }
