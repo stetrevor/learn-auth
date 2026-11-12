@@ -24,6 +24,3 @@ services:
       - traefik.enable=true
       - traefik.http.routers.authn-service.rule=Host(`${AUTHN_SERVICE_HOST}`)
       - traefik.http.services.authn-service.loadbalancer.server.port=8000
-    networks:
-      - external
-      - internal

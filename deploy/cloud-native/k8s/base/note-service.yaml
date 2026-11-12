@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: note-service-config
+  namespace: learn-auth
+data:
+  COOKIE_DOMAIN: "localhost"
+  COOKIE_SECURE: "false"
+  LEARN_AUTH_CLIENT_ORIGIN: "http://localhost:5173"
+  CERBOS_HOST: "http://cerbos:3592"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: note-service
+  namespace: learn-auth
+  labels:
+    app: note-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: note-service
+  template:
+    metadata:
+      labels:
+        app: note-service
+    spec:
+      containers:
+        - name: note-service
+          image: note-service:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+              name: http
+          envFrom:
+            - configMapRef:
+                name: note-service-config
+            - secretRef:
+                name: note-service-secret
+          readinessProbe:
+            httpGet:
+              path: /openapi.json
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /openapi.json
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: note-service
+  namespace: learn-auth
+spec:
+  type: ClusterIP
+  selector:
+    app: note-service
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000

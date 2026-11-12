@@ -11,11 +11,17 @@ services:
   authn-service:
     depends_on:
       - supertokens-core
+    networks:
+      - external
+      - internal
 
   note-service:
     depends_on:
       postgres:
         condition: service_healthy
+    networks:
+      - external
+      - internal
 
   supertokens-core:
     depends_on:

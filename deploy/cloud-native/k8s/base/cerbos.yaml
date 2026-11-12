@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cerbos
+  namespace: learn-auth
+  labels:
+    app: cerbos
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cerbos
+  template:
+    metadata:
+      labels:
+        app: cerbos
+    spec:
+      containers:
+        - name: cerbos
+          image: ghcr.io/cerbos/cerbos:latest
+          imagePullPolicy: IfNotPresent
+          args:
+            - server
+            - --set=storage.disk.directory=/policies
+          ports:
+            - containerPort: 3592
+              name: http
+            - containerPort: 3593
+              name: grpc
+          volumeMounts:
+            - name: policies
+              mountPath: /policies
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /_cerbos/health
+              port: 3592
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /_cerbos/health
+              port: 3592
+            initialDelaySeconds: 10
+            periodSeconds: 20
+      volumes:
+        - name: policies
+          configMap:
+            name: cerbos-policies
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cerbos
+  namespace: learn-auth
+spec:
+  type: ClusterIP
+  selector:
+    app: cerbos
+  ports:
+    - name: http
+      port: 3592
+      targetPort: 3592
+    - name: grpc
+      port: 3593
+      targetPort: 3593
