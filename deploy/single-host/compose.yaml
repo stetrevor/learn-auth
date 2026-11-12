@@ -16,11 +16,16 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    networks:
+      - external
+      - internal
 
   supertokens-core:
     depends_on:
       postgres:
         condition: service_healthy
+    networks:
+      - internal
 
 networks:
   external:

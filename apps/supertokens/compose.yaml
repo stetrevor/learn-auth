@@ -8,6 +8,3 @@ services:
       - POSTGRESQL_USER
       - POSTGRESQL_PASSWORD
       - POSTGRESQL_DATABASE_NAME
-
-    networks:
-      - internal
