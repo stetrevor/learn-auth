@@ -24,3 +24,19 @@ terraform {
     }
   }
 }
+
+provider "aws" {
+  region  = var.aws_region
+  profile = "learn-auth"
+
+  default_tags {
+    tags = {
+      Project   = "learn-auth"
+      ManagedBy = "terraform"
+    }
+  }
+}
+
+provider "cloudflare" {
+  api_token = var.cloudflare_api_token
+}
