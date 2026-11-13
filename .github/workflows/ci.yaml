@@ -104,9 +104,10 @@ jobs:
                   cache-to: type=gha,mode=max
 
             - name: Run Trivy vulnerability scanner
-              uses: aquasecurity/trivy-action@master
+              uses: aquasecurity/trivy-action@0.28.0
               with:
                   image-ref: ${{ matrix.service }}:ci
+                  scanners: vuln
                   format: table
                   exit-code: "1"
                   ignore-unfixed: true

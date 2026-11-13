@@ -8,10 +8,10 @@ resources:
 
 images:
   - name: authn-service
-    newName: ghcr.io/trevorops/learn-auth/authn-service
+    newName: ghcr.io/stetrevor/learn-auth/authn-service
     newTag: latest
   - name: note-service
-    newName: ghcr.io/trevorops/learn-auth/note-service
+    newName: ghcr.io/stetrevor/learn-auth/note-service
     newTag: latest
 
 patches:
