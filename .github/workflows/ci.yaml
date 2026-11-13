@@ -63,12 +63,14 @@ jobs:
                     - service: note-service
                       context: apps/note-service
                       build_args: |
-                          DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/db
-                          CERBOS_HOST=http://localhost:3592
                           COOKIE_DOMAIN=localhost
                           COOKIE_SECURE=false
                           LEARN_AUTH_CLIENT_ORIGIN=http://localhost
-
+                          POSTGRESQL_HOST=localhost
+                          POSTGRESQL_PORT=5432
+                          POSTGRESQL_USER=postgres
+                          POSTGRESQL_PASSWORD=postgres
+                          POSTGRESQL_DATABASE_NAME_NOTE_SERVICE=notes
         steps:
             - uses: actions/checkout@v4
 
