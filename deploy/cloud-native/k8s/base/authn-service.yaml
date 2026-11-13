@@ -9,7 +9,7 @@ data:
   SUPERTOKENS_AUTHN_SERVICE_ORIGIN: "http://authn-service.k8s.orb.local"
   SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN: "http://localhost:5173"
   SUPERTOKENS_CONNECTION_URI: "http://supertokens-core:3567"
-  COOKIE_DOMAIN: "localhost"
+  COOKIE_DOMAIN: ".k8s.orb.local"
   COOKIE_SECURE: "false"
 ---
 apiVersion: apps/v1

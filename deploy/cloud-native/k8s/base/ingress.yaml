@@ -1,0 +1,50 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: authn-service-forward-auth
+  namespace: learn-auth
+spec:
+  forwardAuth:
+    address: http://authn-service.learn-auth.svc.cluster.local:8000/auth/verify-session
+    trustForwardHeader: true
+    authResponseHeaders:
+      - X-Authenticated-User-Id
+    maxResponseBodySize: 1048576
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: authn-service
+  namespace: learn-auth
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`authn-service.k8s.orb.local`)
+      kind: Rule
+      services:
+        - name: authn-service
+          port: 8000
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: note-service
+  namespace: learn-auth
+spec:
+  entryPoints:
+    - web
+  routes:
+    # Higher-priority rule (longer match) bypasses ForwardAuth for CORS preflight
+    - match: Host(`note-service.k8s.orb.local`) && Method(`OPTIONS`)
+      kind: Rule
+      services:
+        - name: note-service
+          port: 8000
+    - match: Host(`note-service.k8s.orb.local`)
+      kind: Rule
+      middlewares:
+        - name: authn-service-forward-auth
+      services:
+        - name: note-service
+          port: 8000

@@ -4,7 +4,7 @@ metadata:
   name: note-service-config
   namespace: learn-auth
 data:
-  COOKIE_DOMAIN: "localhost"
+  COOKIE_DOMAIN: ".k8s.orb.local"
   COOKIE_SECURE: "false"
   LEARN_AUTH_CLIENT_ORIGIN: "http://localhost:5173"
   CERBOS_HOST: "http://cerbos:3592"
