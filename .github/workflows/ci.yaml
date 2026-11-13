@@ -1,0 +1,126 @@
+name: CI — Validate, Scan & Build
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+permissions:
+    contents: read
+    packages: write
+    security-events: write
+
+env:
+    REGISTRY: ghcr.io
+    IMAGE_PREFIX: ${{ github.repository }}
+
+jobs:
+    validate-k8s-and-policies:
+        name: Validate Kustomize & Cerbos
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Set up Kustomize & Kubeconform
+              run: |
+                  curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash
+                  sudo mv kustomize /usr/local/bin/
+                  curl -L https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
+                  sudo mv kubeconform /usr/local/bin/
+
+            - name: Render and Validate Kustomize Overlays
+              run: |
+                  for overlay in dev prod; do
+                    echo "Validating overlay: $overlay"
+                    kustomize build deploy/cloud-native/k8s/overlays/$overlay | \
+                      kubeconform -strict -ignore-missing-schemas -summary
+                  done
+
+            - name: Validate Cerbos Policies
+              uses: cerbos/cerbos-setup-action@v1
+            - run: cerbos compile cerbos/policies --tests=cerbos/tests
+
+    build-and-scan:
+        name: Build & Scan (${{ matrix.service }})
+        runs-on: ubuntu-latest
+        needs: validate-k8s-and-policies
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - service: authn-service
+                      context: apps/authn-service
+                      build_args: |
+                          LEARN_AUTH_CLIENT_ORIGIN=http://localhost
+                          SUPERTOKENS_APP_NAME=learn-auth
+                          SUPERTOKENS_AUTHN_SERVICE_ORIGIN=http://localhost
+                          SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN=http://localhost
+                          SUPERTOKENS_CONNECTION_URI=http://localhost:3567
+                          SUPERTOKENS_API_KEY=dummy
+                          COOKIE_DOMAIN=localhost
+                          COOKIE_SECURE=false
+                    - service: note-service
+                      context: apps/note-service
+                      build_args: |
+                          DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/db
+                          CERBOS_HOST=http://localhost:3592
+                          COOKIE_DOMAIN=localhost
+                          COOKIE_SECURE=false
+                          LEARN_AUTH_CLIENT_ORIGIN=http://localhost
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Set up QEMU & Docker Buildx
+              uses: docker/setup-qemu-action@v3
+            - uses: docker/setup-buildx-action@v3
+
+            - name: Log in to GitHub Container Registry
+              if: github.event_name != 'pull_request'
+              uses: docker/login-action@v3
+              with:
+                  registry: ${{ env.REGISTRY }}
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Extract Docker metadata
+              id: meta
+              uses: docker/metadata-action@v5
+              with:
+                  images: ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}/${{ matrix.service }}
+                  tags: |
+                      type=sha,prefix=
+                      type=raw,value=latest,enable={{is_default_branch}}
+
+            - name: Build local image for Trivy scan
+              uses: docker/build-push-action@v6
+              with:
+                  context: ${{ matrix.context }}
+                  load: true
+                  tags: ${{ matrix.service }}:ci
+                  build-args: ${{ matrix.build_args }}
+                  cache-from: type=gha
+                  cache-to: type=gha,mode=max
+
+            - name: Run Trivy vulnerability scanner
+              uses: aquasecurity/trivy-action@master
+              with:
+                  image-ref: ${{ matrix.service }}:ci
+                  format: table
+                  exit-code: "1"
+                  ignore-unfixed: true
+                  vuln-type: os,library
+                  severity: CRITICAL,HIGH
+
+            - name: Build and push multi-arch image
+              if: github.event_name != 'pull_request'
+              uses: docker/build-push-action@v6
+              with:
+                  context: ${{ matrix.context }}
+                  platforms: linux/amd64,linux/arm64
+                  push: true
+                  tags: ${{ steps.meta.outputs.tags }}
+                  labels: ${{ steps.meta.outputs.labels }}
+                  build-args: ${{ matrix.build_args }}
+                  cache-from: type=gha
