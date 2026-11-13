@@ -1,0 +1,96 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: learn-auth
+
+resources:
+  - ../../base
+
+images:
+  - name: authn-service
+    newName: ghcr.io/trevorops/learn-auth/authn-service
+    newTag: latest
+  - name: note-service
+    newName: ghcr.io/trevorops/learn-auth/note-service
+    newTag: latest
+
+patches:
+  - patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: authn-service-config
+        namespace: learn-auth
+      data:
+        LEARN_AUTH_CLIENT_ORIGIN: "https://notes.trevorops.dev"
+        SUPERTOKENS_AUTHN_SERVICE_ORIGIN: "https://authn-service.trevorops.dev"
+        SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN: "https://notes.trevorops.dev"
+        COOKIE_DOMAIN: ".trevorops.dev"
+        COOKIE_SECURE: "true"
+  - patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: note-service-config
+        namespace: learn-auth
+      data:
+        LEARN_AUTH_CLIENT_ORIGIN: "https://notes.trevorops.dev"
+        COOKIE_DOMAIN: ".trevorops.dev"
+        COOKIE_SECURE: "true"
+  - target:
+      group: traefik.io
+      version: v1alpha1
+      kind: IngressRoute
+      name: authn-service
+    patch: |-
+      - op: replace
+        path: /spec/entryPoints
+        value:
+          - websecure
+      - op: replace
+        path: /spec/routes/0/match
+        value: Host(`authn-service.trevorops.dev`)
+      - op: add
+        path: /spec/tls
+        value:
+          certResolver: cloudflare
+  - target:
+      group: traefik.io
+      version: v1alpha1
+      kind: IngressRoute
+      name: note-service
+    patch: |-
+      - op: replace
+        path: /spec/entryPoints
+        value:
+          - websecure
+      - op: replace
+        path: /spec/routes/0/match
+        value: Host(`note-service.trevorops.dev`) && Method(`OPTIONS`)
+      - op: replace
+        path: /spec/routes/1/match
+        value: Host(`note-service.trevorops.dev`)
+      - op: add
+        path: /spec/tls
+        value:
+          certResolver: cloudflare
+  - target:
+      kind: Deployment
+      name: authn-service
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 2
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Always
+  - target:
+      kind: Deployment
+      name: note-service
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 2
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Always
