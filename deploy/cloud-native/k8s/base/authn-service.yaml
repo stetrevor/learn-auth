@@ -53,8 +53,12 @@ spec:
           envFrom:
             - configMapRef:
                 name: authn-service-config
-            - secretRef:
-                name: authn-service-secret
+          env:
+            - name: SUPERTOKENS_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: learn-auth-secret
+                  key: SUPERTOKENS_API_KEY
           readinessProbe:
             httpGet:
               path: /openapi.json

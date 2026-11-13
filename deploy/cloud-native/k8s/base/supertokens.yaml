@@ -19,13 +19,41 @@ spec:
         - name: supertokens-core
           image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
           # match your compose tag
+          env:
+            - name: API_KEYS
+              valueFrom:
+                secretKeyRef:
+                  name: learn-auth-secret
+                  key: API_KEYS
+            - name: POSTGRESQL_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: learn-auth-secret
+                  key: POSTGRESQL_HOST
+            - name: POSTGRESQL_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: learn-auth-secret
+                  key: POSTGRESQL_PORT
+            - name: POSTGRESQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: learn-auth-secret
+                  key: POSTGRESQL_USER
+            - name: POSTGRESQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: learn-auth-secret
+                  key: POSTGRESQL_PASSWORD
+            - name: POSTGRESQL_DATABASE_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: learn-auth-secret
+                  key: POSTGRESQL_DATABASE_NAME
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3567
               name: http
-          envFrom:
-            - secretRef:
-                name: supertokens-secret
           readinessProbe:
             httpGet:
               path: /hello

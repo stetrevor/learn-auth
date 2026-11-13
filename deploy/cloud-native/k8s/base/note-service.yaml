@@ -50,8 +50,32 @@ spec:
           envFrom:
             - configMapRef:
                 name: note-service-config
-            - secretRef:
-                name: note-service-secret
+          env:
+            - name: POSTGRESQL_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: learn-auth-secret
+                  key: POSTGRESQL_HOST
+            - name: POSTGRESQL_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: learn-auth-secret
+                  key: POSTGRESQL_PORT
+            - name: POSTGRESQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: learn-auth-secret
+                  key: POSTGRESQL_USER
+            - name: POSTGRESQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: learn-auth-secret
+                  key: POSTGRESQL_PASSWORD
+            - name: POSTGRESQL_DATABASE_NAME_NOTE_SERVICE
+              valueFrom:
+                secretKeyRef:
+                  name: learn-auth-secret
+                  key: POSTGRESQL_DATABASE_NAME_NOTE_SERVICE
           readinessProbe:
             httpGet:
               path: /openapi.json

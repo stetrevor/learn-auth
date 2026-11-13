@@ -9,3 +9,11 @@ images:
     newTag: dev
   - name: note-service
     newTag: dev
+
+secretGenerator:
+  - name: learn-auth-secrets
+    envs:
+      - .env
+
+generatorOptions:
+  disableNameSuffixHash: true

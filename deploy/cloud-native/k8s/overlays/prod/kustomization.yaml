@@ -112,13 +112,7 @@ patches:
           - name: ghcr-secret
 
 secretGenerator:
-  - name: supertokens-secret
-    envs:
-      - .env
-  - name: authn-service-secret
-    envs:
-      - .env
-  - name: note-service-secret
+  - name: learn-auth-secret
     envs:
       - .env
 
