@@ -18,6 +18,25 @@ provider "registry.terraform.io/cloudflare/cloudflare" {
   ]
 }
 
+provider "registry.terraform.io/fluxcd/flux" {
+  version     = "1.10.0"
+  constraints = "~> 1.10"
+  hashes = [
+    "h1:eWQqLE7OC698TORT6tEHTAIgeQo4wdrNMT7npDM1DjQ=",
+    "zh:2b0fcd488e6268eac27d0c5d0d828b20b3538501d8915bcc71fdc0e0004fa9ab",
+    "zh:369d95e04ed775fadd326590c0a55c86aba4dacfc0c555f37d1a7430f087c509",
+    "zh:3b399c80a70b93ffe30c6dc5184fed8c63b6001f560bae7e4a43be343378c282",
+    "zh:506af91698f396551491eeed909f37558de33ae1d993d861fbaf14f9d40af732",
+    "zh:7b458b14dbd97d6c4b9d71b53365b24afded34ce341ae18d24333713608a0edb",
+    "zh:8285ed22f03332bda357acf767547d6eec67d7f4aa21785d11277c82f3e71e8d",
+    "zh:a9051a0b0193ee02dddb23e55c7f5948d65799e908a373aa454e72969eab86e1",
+    "zh:ce80a87e6640955f3822eea8a481ad38e9f8b8c64297e69f4e405be5d2061d45",
+    "zh:d95a80d7ca0c484f295ddd06509d01fd8cb3da43a010e19c05668c5baa02c053",
+    "zh:f10785f42a51a56530c7012c0d9718a658b2c1ddf9a5200da15bcff80091e49f",
+    "zh:f5f652bc728e479e03c1c861911db2061dbe0a980c1d0c59474b090ac925384d",
+  ]
+}
+
 provider "registry.terraform.io/hashicorp/aws" {
   version     = "6.73.0"
   constraints = "~> 6.0"
@@ -60,5 +79,23 @@ provider "registry.terraform.io/hashicorp/random" {
     "zh:7b38758402f0e13a1071162da28994023cd2ac676e54af350c9ffd8dfa73fa7b",
     "zh:7c7fbb8895eb75bb4de1f933e98553bd99c8d048c89a925ddba490aa5a67f7dc",
     "zh:8c2b8c6a7ccdec16b73e2fb9f3700ea097f58c592571e4c5de60c93d2301732c",
+  ]
+}
+
+provider "registry.terraform.io/loafoe/ssh" {
+  version     = "2.9.0"
+  constraints = "~> 2.7"
+  hashes = [
+    "h1:5Eu+n4yVp4xFnppKTqmYPrxwkULQqZMzHfxyvzqpkOM=",
+    "zh:1e096e1aa6d4e81e8eb6bd7fd1cfe349ffdceb075d0243ac9531eb035abfa264",
+    "zh:393cdd7b6f67fd4e37183d2a802346050cb3c3176adaf902069e831a93e28490",
+    "zh:3d4911e44a967a097e5866b5e32a2d6ab2e0f10e4298532383bca03165d20dbb",
+    "zh:553be6384a2ae09800d94e00e9b033a80cf6773ff06b8b3d15d63de04f030f3d",
+    "zh:9b6053c8c98ea1beb4c19aaf5131ca0dbec420264635917fccc4d4d84ae3800b",
+    "zh:a6ba40370c2f1d5bb890a0529a6f9148cd7c4d2fdb46e04c596627ef878d4e3a",
+    "zh:b163a72adc7d2a7db1c2c76930f1c244d087bc35ac2397cb650b151cb3814864",
+    "zh:d471e19fbde619f55417c68982444c6d11b51ffd4d073b7ab3b83f668aa087ed",
+    "zh:e2e36066fc9f5d0faf627fe23b8a2006297ee9ee9adacf3404ce7e3fa24776c6",
+    "zh:f4b17eb57b575e1ca56200aa496dfd9a6525a7cbae0a2914cc8b7eafd88162ac",
   ]
 }

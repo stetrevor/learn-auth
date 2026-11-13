@@ -14,21 +14,13 @@ terraform {
       source  = "hashicorp/random"
       version = "~> 3.6"
     }
-  }
-}
-
-provider "aws" {
-  region  = var.aws_region
-  profile = "learn-auth"
-
-  default_tags {
-    tags = {
-      Project   = "learn-auth"
-      ManagedBy = "terraform"
+    ssh = {
+      source  = "loafoe/ssh"
+      version = "~> 2.7"
+    }
+    flux = {
+      source  = "fluxcd/flux"
+      version = "~> 1.10"
     }
   }
-}
-
-provider "cloudflare" {
-  api_token = var.cloudflare_api_token
 }

@@ -114,6 +114,13 @@ resource "aws_instance" "k3s_agent" {
   vpc_security_group_ids      = [aws_security_group.k3s_cluster.id]
   associate_public_ip_address = true
   depends_on                  = [aws_instance.k3s_server]
+  iam_instance_profile        = aws_iam_instance_profile.k3s_agent.name
+
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 2
+  }
 
   root_block_device {
     volume_size = 20

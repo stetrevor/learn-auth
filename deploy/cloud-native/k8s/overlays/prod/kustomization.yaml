@@ -110,11 +110,3 @@ patches:
         path: /spec/template/spec/imagePullSecrets
         value:
           - name: ghcr-secret
-
-secretGenerator:
-  - name: learn-auth-secret
-    envs:
-      - .env
-
-generatorOptions:
-  disableNameSuffixHash: true

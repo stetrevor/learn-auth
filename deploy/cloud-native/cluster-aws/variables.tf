@@ -27,3 +27,27 @@ variable "domain_name" {
   default     = "trevorops.dev"
   description = "Root Cloudflare DNS zone"
 }
+
+variable "ssh_private_key_path" {
+  type        = string
+  default     = "~/.ssh/id_ed25519"
+  description = "Local path to your SSH private key matching ssh_public_key_path"
+}
+
+variable "github_owner" {
+  type        = string
+  default     = "stetrevor"
+  description = "GitHub username or organization"
+}
+
+variable "github_repo" {
+  type        = string
+  default     = "learn-auth"
+  description = "GitHub repository name"
+}
+
+variable "github_token" {
+  type        = string
+  sensitive   = true
+  description = "GitHub PAT with repo write access for Flux bootstrap"
+}
