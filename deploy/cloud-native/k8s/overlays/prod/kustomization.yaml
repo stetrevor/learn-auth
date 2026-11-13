@@ -94,3 +94,33 @@ patches:
       - op: replace
         path: /spec/template/spec/containers/0/imagePullPolicy
         value: Always
+  - target:
+      kind: Deployment
+      name: authn-service
+    patch: |-
+      - op: add
+        path: /spec/template/spec/imagePullSecrets
+        value:
+          - name: ghcr-secret
+  - target:
+      kind: Deployment
+      name: note-service
+    patch: |-
+      - op: add
+        path: /spec/template/spec/imagePullSecrets
+        value:
+          - name: ghcr-secret
+
+secretGenerator:
+  - name: supertokens-secret
+    envs:
+      - .env
+  - name: authn-service-secret
+    envs:
+      - .env
+  - name: note-service-secret
+    envs:
+      - .env
+
+generatorOptions:
+  disableNameSuffixHash: true

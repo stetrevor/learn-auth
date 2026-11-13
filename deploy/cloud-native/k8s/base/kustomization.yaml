@@ -9,3 +9,11 @@ resources:
   - authn-service.yaml
   - note-service.yaml
   - ingress.yaml
+
+configMapGenerator:
+  - name: cerbos-policies
+    files:
+      - policies/note.yaml
+
+generatorOptions:
+  disableNameSuffixHash: true
