@@ -11,7 +11,7 @@ images:
     newTag: dev
 
 secretGenerator:
-  - name: learn-auth-secrets
+  - name: learn-auth-secret
     envs:
       - .env
 
