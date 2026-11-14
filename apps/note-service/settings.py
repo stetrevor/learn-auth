@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     @property
     def postgres_connection_uri(self) -> str:
         return URL.create(
-            drivername="postgres+asyncpg",
+            drivername="postgresql+asyncpg",
             username=self.postgres_user,
             password=self.postgres_password,
             host=self.postgres_host,
