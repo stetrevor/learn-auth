@@ -1,0 +1,19 @@
+name: Test Cerbos Policies
+
+on:
+    push:
+        paths:
+            - "policies/cerbos/**"
+    pull_request:
+        paths:
+            - "policies/cerbos/**"
+
+jobs:
+    cerbos-test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: cerbos/cerbos-setup-action@v1
+            - uses: cerbos/cerbos-compile-action@v1
+              with:
+                  policyDir: policies/cerbos
