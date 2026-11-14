@@ -1,13 +1,8 @@
 services:
   traefik:
-    image: traefik:latest
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
-
-    networks:
-      - external
-
     environment:
       - CF_DNS_API_TOKEN
     command:
@@ -16,46 +11,60 @@ services:
       - --entrypoints.web.http.redirections.entrypoint.scheme=https
       - --entrypoints.web.http.redirections.entrypoint.permanent=true
       - --entrypoints.web.http.aliasHeadersStrategy=delete
-
       - --entrypoints.websecure.address=:443
       - --entrypoints.websecure.http.tls=true
       - --entrypoints.websecure.asdefault=true
       - --entrypoints.websecure.http.aliasHeadersStrategy=delete
-
       - --entrypoints.websecure.http.tls.certresolver=cloudflare
       - --certificatesresolvers.cloudflare.acme.email=${ACME_EMAIL}
       - --certificatesresolvers.cloudflare.acme.storage=/data/acme.json
       - --certificatesresolvers.cloudflare.acme.dnschallenge=true
       - --certificatesresolvers.cloudflare.acme.dnschallenge.provider=cloudflare
       - --certificatesresolvers.cloudflare.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53
-
       - --api.insecure=false
-      - --api.dashboard=true # Enables the Traefik dashboard
-
+      - --api.dashboard=true
       - --providers.docker=true
-      - --providers.docker.exposedbydefault=false # Only route containers with traefik.enable=true
+      - --providers.docker.exposedbydefault=false
       - --providers.docker.network=external
-
       - --providers.file.directory=/etc/traefik/dynamic
       - --providers.file.watch=true
-
       - --log.level=INFO
-
     volumes:
-      # Allows Traefik to listen to Docker events for dynamic routing
-      - /var/run/docker.sock:/var/run/docker.sock
       - traefik_ssl:/data
-      - ./dynamic:/etc/traefik/dynamic:ro
     ports:
-      - 80:80
-      - 443:443
-
+      - "80:80"
+      - "443:443"
     labels:
-      - traefik.enable=true
-      - traefik.http.routers.dashboard.rule=Host(`${TRAEFIK_DASHBOARD_HOST}`)
-      - traefik.http.routers.dashboard.service=api@internal
-      - traefik.http.middlewares.dashboard-auth.basicauth.users=admin:${TRAEFIK_DASHBOARD_PASSWORD_HASH}
-      - traefik.http.routers.dashboard.middlewares=dashboard-auth@docker
+      traefik.http.middlewares.dashboard-auth.basicauth.users: "admin:${TRAEFIK_DASHBOARD_PASSWORD_HASH}"
+      traefik.http.routers.dashboard.middlewares: "dashboard-auth@docker"
+
+  learn-auth-client:
+    image: learn-auth/learn-auth-client
+    restart: unless-stopped
+    build:
+      target: runner
+      args:
+        - VITE_SUPERTOKENS_APP_NAME
+        - VITE_SUPERTOKENS_AUTHN_SERVICE_ORIGIN
+        - VITE_SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
+        - VITE_COOKIE_DOMAIN
+        - VITE_NOTE_SERVICE_ORIGIN
+    labels:
+      traefik.http.services.learn-auth-client.loadbalancer.server.port: "8080"
+
+  authn-service:
+    image: learn-auth/authn-service
+    restart: unless-stopped
+
+  note-service:
+    image: learn-auth/note-service
+    restart: unless-stopped
+
+  supertokens-core:
+    restart: unless-stopped
+
+  cerbos:
+    restart: unless-stopped
 
 volumes:
   traefik_ssl:
