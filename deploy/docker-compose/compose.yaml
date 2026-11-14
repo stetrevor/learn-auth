@@ -52,11 +52,11 @@ services:
       - COOKIE_DOMAIN
       - COOKIE_SECURE
       - LEARN_AUTH_CLIENT_ORIGIN
-      - POSTGRESQL_HOST
-      - POSTGRESQL_PORT
-      - POSTGRESQL_USER
-      - POSTGRESQL_PASSWORD
-      - POSTGRESQL_DATABASE_NAME_NOTE_SERVICE
+      - POSTGRES_HOST
+      - POSTGRES_PORT
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD
+      - POSTGRES_DATABASE_NAME_NOTE_SERVICE
     depends_on:
       postgres:
         condition: service_healthy
@@ -77,11 +77,11 @@ services:
     image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
     environment:
       - API_KEYS
-      - POSTGRESQL_HOST
-      - POSTGRESQL_PORT
-      - POSTGRESQL_USER
-      - POSTGRESQL_PASSWORD
-      - POSTGRESQL_DATABASE_NAME
+      - POSTGRES_HOST
+      - POSTGRES_PORT
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD
+      - POSTGRES_DATABASE_NAME
     depends_on:
       postgres:
         condition: service_healthy

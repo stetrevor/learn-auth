@@ -12,22 +12,22 @@ class Settings(BaseSettings):
 
     learn_auth_client_origin: str
 
-    postgresql_host: str
-    postgresql_port: str
-    postgresql_user: str
-    postgresql_password: str
-    postgresql_database_name_note_service: str
+    postgres_host: str
+    postgres_port: str
+    postgres_user: str
+    postgres_password: str
+    postgres_database_name_note_service: str
 
     @computed_field
     @property
     def postgres_connection_uri(self) -> str:
         return URL.create(
-            drivername="postgresql+asyncpg",
-            username=self.postgresql_user,
-            password=self.postgresql_password,
-            host=self.postgresql_host,
-            port=self.postgresql_port,
-            database=self.postgresql_database_name_note_service,
+            drivername="postgres+asyncpg",
+            username=self.postgres_user,
+            password=self.postgres_password,
+            host=self.postgres_host,
+            port=self.postgres_port,
+            database=self.postgres_database_name_note_service,
         )
 
     cerbos_host: str = "http://cerbos:3592"
