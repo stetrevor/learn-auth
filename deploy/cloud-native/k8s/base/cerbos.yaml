@@ -43,6 +43,13 @@ spec:
               port: 3592
             initialDelaySeconds: 10
             periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
       volumes:
         - name: policies
           configMap:

@@ -9,7 +9,7 @@ services:
       - --set=storage.driver=disk
       - --set=storage.disk.directory=/app/config/policies
     volumes:
-      - ./policies:/app/config/policies:ro
+      - ../../policies/cerbos:/app/config/policies:ro
     networks:
       - internal
     expose:

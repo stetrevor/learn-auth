@@ -4,16 +4,12 @@ kind: Kustomization
 namespace: learn-auth
 
 resources:
-  - supertokens.yaml
-  - cerbos.yaml
   - authn-service.yaml
   - note-service.yaml
+  - supertokens.yaml
+  - cerbos.yaml
   - ingress.yaml
-
-configMapGenerator:
-  - name: cerbos-policies
-    files:
-      - policies/note.yaml
-
-generatorOptions:
-  disableNameSuffixHash: true
+  - ../../../../policies/
+  - guardrails.yaml
+  - hpa.yaml
+  - network-policy.yaml

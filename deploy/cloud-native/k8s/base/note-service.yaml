@@ -17,7 +17,6 @@ metadata:
   labels:
     app: note-service
 spec:
-  replicas: 1
   selector:
     matchLabels:
       app: note-service
@@ -43,7 +42,7 @@ spec:
               memory: 128Mi
             limits:
               cpu: 500m
-              memory: 256Mi
+              memory: 384Mi
           ports:
             - containerPort: 8000
               name: http
