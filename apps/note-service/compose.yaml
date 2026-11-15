@@ -1,0 +1,36 @@
+services:
+  note-service:
+    environment:
+      - COOKIE_DOMAIN
+      - COOKIE_SECURE
+      - LEARN_AUTH_CLIENT_ORIGIN
+      - POSTGRESQL_HOST
+      - POSTGRESQL_PORT
+      - POSTGRESQL_USER
+      - POSTGRESQL_PASSWORD
+      - POSTGRESQL_DATABASE_NAME_NOTE_SERVICE
+    image: learn-auth/note-service-dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    command: [ "/app/.venv/bin/fastapi", "dev", "/app/main.py", "--port", "8000", "--host", "0.0.0.0" ]
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+        - action: rebuild
+          path: ./pyproject.toml
+    labels:
+      - traefik.enable=true
+
+      - traefik.http.routers.note-service-options.rule=Host(`${NOTE_SERVICE_HOST}`) && Method(`OPTIONS`)
+      - traefik.http.routers.note-service-options.entrypoints=web
+      - traefik.http.routers.note-service-options.service=note-service
+
+      - traefik.http.routers.note-service.rule=Host(`${NOTE_SERVICE_HOST}`)
+      - traefik.http.routers.note-service.entrypoints=web
+      - traefik.http.services.note-service.loadbalancer.server.port=8000
+
+      - traefik.http.routers.note-service.middlewares=authn-service-forward-auth@file

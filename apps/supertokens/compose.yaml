@@ -1,0 +1,10 @@
+services:
+  supertokens-core:
+    image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
+    environment:
+      - API_KEYS
+      - POSTGRESQL_HOST
+      - POSTGRESQL_PORT
+      - POSTGRESQL_USER
+      - POSTGRESQL_PASSWORD
+      - POSTGRESQL_DATABASE_NAME

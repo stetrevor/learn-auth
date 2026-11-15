@@ -1,0 +1,30 @@
+x-vars: &vars
+  COOKIE_DOMAIN: ${COOKIE_DOMAIN}
+  COOKIE_SECURE: ${COOKIE_SECURE}
+  LEARN_AUTH_CLIENT_ORIGIN: ${LEARN_AUTH_CLIENT_ORIGIN}
+  POSTGRESQL_HOST: ${POSTGRESQL_HOST}
+  POSTGRESQL_PORT: ${POSTGRESQL_PORT}
+  POSTGRESQL_USER: ${POSTGRESQL_USER}
+  POSTGRESQL_PASSWORD: ${POSTGRESQL_PASSWORD}
+  POSTGRESQL_DATABASE_NAME_NOTE_SERVICE: ${POSTGRESQL_DATABASE_NAME_NOTE_SERVICE}
+
+services:
+  note-service:
+    image: learn-auth/note-service
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        <<: *vars
+    environment:
+      <<: *vars
+    labels:
+      - traefik.enable=true
+
+      - traefik.http.routers.note-service-options.rule=Host(`${NOTE_SERVICE_HOST}`) && Method(`OPTIONS`)
+      - traefik.http.routers.note-service-options.service=note-service
+
+      - traefik.http.routers.note-service.rule=Host(`${NOTE_SERVICE_HOST}`)
+      - traefik.http.services.note-service.loadbalancer.server.port=8000
+
+      - traefik.http.routers.note-service.middlewares=authn-service-forward-auth@file

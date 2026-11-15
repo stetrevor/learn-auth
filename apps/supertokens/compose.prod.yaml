@@ -1,0 +1,9 @@
+services:
+  supertokens-core:
+    image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
+    environment:
+      - POSTGRESQL_CONNECTION_URI="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/supertokens"
+      - API_KEYS
+
+    networks:
+      - internal

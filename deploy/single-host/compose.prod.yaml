@@ -1,0 +1,37 @@
+include:
+  - ../../apps/authn-service/compose.prod.yaml
+  - ../../apps/cerbos/compose.prod.yaml
+  - ../../apps/learn-auth-client/compose.prod.yaml
+  - ../../apps/note-service/compose.prod.yaml
+  - ../../apps/postgres/compose.prod.yaml
+  - ../../apps/supertokens/compose.prod.yaml
+  - traefik/compose.prod.yaml
+
+services:
+  authn-service:
+    depends_on:
+      - supertokens-core
+    networks:
+      - external
+      - internal
+
+  note-service:
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - external
+      - internal
+
+  supertokens-core:
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+networks:
+  external:
+    name: external
+    driver: bridge
+  internal:
+    name: internal
+    driver: bridge
