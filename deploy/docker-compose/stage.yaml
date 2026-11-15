@@ -33,7 +33,7 @@ _meta:
 
 services:
   traefik:
-    image: traefik:latest
+    image: ghcr.io/traefik/traefik:v3.7.19
     restart:
       prod: unless-stopped
     security_opt:
@@ -158,7 +158,7 @@ services:
         condition: service_healthy
 
   cerbos:
-    image: cerbos/cerbos:latest
+    image: cerbos/cerbos:0.57.0
     environment:
       - CERBOS_LOG_LEVEL=debug
       - CERBOS_HTTP_PORT=3592
@@ -293,7 +293,7 @@ services:
       start_period: 30s
 
   supertokens:
-    image: supertokens/supertokens-postgresql:12.5
+    image: supertokens/supertokens-postgresql:12.5.0
     environment:
       - POSTGRESQL_CONNECTION_URI=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DATABASE_NAME_SUPERTOKENS}
       - API_KEYS
