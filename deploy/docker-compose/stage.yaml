@@ -15,6 +15,21 @@ _meta:
       - SUPERTOKENS_CONNECTION_URI
       - COOKIE_DOMAIN
       - COOKIE_SECURE
+    learn-auth-client-env:
+      - VITE_SUPERTOKENS_APP_NAME
+      - VITE_SUPERTOKENS_AUTHN_SERVICE_ORIGIN
+      - VITE_SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
+      - VITE_COOKIE_DOMAIN
+      - VITE_NOTE_SERVICE_ORIGIN
+    note-service-env:
+      - COOKIE_DOMAIN
+      - COOKIE_SECURE
+      - LEARN_AUTH_CLIENT_ORIGIN
+      - POSTGRES_HOST
+      - POSTGRES_PORT
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD
+      - POSTGRES_DATABASE_NAME_NOTE_SERVICE
 
 services:
   traefik:
@@ -39,6 +54,8 @@ services:
         - --providers.file.watch=true
 
         - --log.level=INFO
+        - --entrypoints.web.http.aliasHeadersStrategy=delete
+
       prod:
         - --entrypoints.web.address=:80
         - --entrypoints.web.http.redirections.entrypoint.to=websecure
@@ -70,7 +87,6 @@ services:
 
         - --log.level=INFO
 
-        - --entrypoints.web.http.aliasHeadersStrategy=delete
     ports:
       dev:
         - 80:80
@@ -101,10 +117,10 @@ services:
 
     build:
       context: ../../apps/authn-service
-      dockerfile: Dockerfile
       target:
         dev: builder
       args:
+        dev: ${authn-service-env}
         prod: ${authn-service-env}
 
     command:
@@ -124,17 +140,186 @@ services:
       prod: ${authn-service-env}
 
     labels:
-      - traefik.enable=true
-      - traefik.http.routers.dashboard.rule=Host(`${TRAEFIK_DASHBOARD_HOST}`)
-      - traefik.http.routers.dashboard.service=api@internal
+      dev:
+        - traefik.enable=true
+        - traefik.http.routers.authn-service.rule=Host(`${AUTHN_SERVICE_HOST}`)
+        - traefik.http.services.authn-service.loadbalancer.server.port=8000
+      prod:
+        - traefik.enable=true
+        - traefik.http.routers.authn-service.rule=Host(`${AUTHN_SERVICE_HOST}`)
+        - traefik.http.services.authn-service.loadbalancer.server.port=8000
 
     networks:
       - external
       - internal
 
+    depends_on:
+      supertokens:
+        condition: service_healthy
+
+  cerbos:
+    image: cerbos/cerbos:latest
+    environment:
+      - CERBOS_LOG_LEVEL=debug
+      - CERBOS_HTTP_PORT=3592
+    command:
+      - server
+      - --set=storage.driver=disk
+      - --set=storage.disk.directory=/app/config/policies
+    volumes:
+      - ../../policies/cerbos:/app/config/policies:ro
+    networks:
+      - internal
+    expose:
+      - 3592
+    ports:
+      - 3592:3592
+    healthcheck:
+      test: ["CMD", "/cerbos", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  learn-auth-client:
+    build:
+      context: ../../apps/learn-auth-client
+      target:
+        dev: dev
+        prod: runner
+      args:
+        prod: ${learn-auth-client-env}
+
+    image:
+      dev: learn-auth/learn-auth-client-dev
+      prod: learn-auth/learn-auth-client
+
+    develop:
+      dev:
+        watch:
+          - action: sync
+            path: .
+            target: /app
+          - action: rebuild
+            path: package.json
+          - action: rebuild
+            path: package-lock.json
+
+    environment: ${learn-auth-client-env}
+    labels:
+      dev:
+        - traefik.enable=true
+        - traefik.http.routers.learn-auth-client.rule=Host(`${LEARN_AUTH_CLIENT_HOST}`)
+        - traefik.http.services.learn-auth-client.loadbalancer.server.port=5173
+      prod:
+        - traefik.enable=true
+        - traefik.http.routers.learn-auth-client.rule=Host(`${LEARN_AUTH_CLIENT_HOST}`)
+        - traefik.http.services.learn-auth-client.loadbalancer.server.port=8080
+
+    networks:
+      - external
+
+  note-service:
+    image:
+      dev: learn-auth/note-service-dev
+      prod: learn-auth/note-service
+
+    build:
+      context: ../../apps/note-service
+      target:
+        dev: builder
+      args:
+        prod: ${note-service-env}
+    command:
+      dev:
+        [
+          "/app/.venv/bin/fastapi",
+          "dev",
+          "/app/main.py",
+          "--port",
+          "8000",
+          "--host",
+          "0.0.0.0",
+        ]
+    develop:
+      dev:
+        watch:
+          - action: sync
+            path: .
+            target: /app
+          - action: rebuild
+            path: ./pyproject.toml
+    environment: ${note-service-env}
+    networks:
+      - external
+      - internal
+    depends_on:
+      cerbos:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+
+      - traefik.http.routers.note-service-options.rule=Host(`${NOTE_SERVICE_HOST}`) && Method(`OPTIONS`)
+      - traefik.http.routers.note-service-options.service=note-service
+
+      - traefik.http.routers.note-service.rule=Host(`${NOTE_SERVICE_HOST}`)
+      - traefik.http.routers.note-service.entrypoints=web
+      - traefik.http.services.note-service.loadbalancer.server.port=8000
+
+      - traefik.http.routers.note-service.middlewares=authn-service-forward-auth@file
+
+  postgres:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD
+    restart: unless-stopped
+    networks:
+      - internal
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER} -d postgres",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  supertokens:
+    image: supertokens/supertokens-postgresql:12.5
+    environment:
+      - POSTGRESQL_CONNECTION_URI=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DATABASE_NAME_SUPERTOKENS}
+      - API_KEYS
+    restart:
+      prod: unless-stopped
+    networks:
+      - internal
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "curl -f http://localhost:3567/hello || exit 1"
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
-  prod:
-    traefik_ssl:
+  traefik_ssl:
+    prod:
+  pgdata-dev:
+    dev:
+  pgdata:
+    prod:
 
 networks:
   external:

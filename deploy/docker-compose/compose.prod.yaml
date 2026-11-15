@@ -1,0 +1,128 @@
+# Auto-generated configuration for stage: prod
+# DO NOT EDIT DIRECTLY. Manage via stage.yaml
+
+services:
+  traefik:
+    image: traefik:latest
+    restart: unless-stopped
+    security_opt: no-new-privileges:true
+    networks:
+      - external
+    command:
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.web.http.redirections.entrypoint.permanent=true
+      - --entrypoints.web.http.aliasHeadersStrategy=delete
+
+      - --entrypoints.websecure.address=:443
+      - --entrypoints.websecure.http.tls=true
+      - --entrypoints.websecure.asdefault=true
+      - --entrypoints.websecure.http.aliasHeadersStrategy=delete
+
+      - --entrypoints.websecure.http.tls.certresolver=cloudflare
+      - --certificatesresolvers.cloudflare.acme.email=${ACME_EMAIL}
+      - --certificatesresolvers.cloudflare.acme.storage=/data/acme.json
+      - --certificatesresolvers.cloudflare.acme.dnschallenge=true
+      - --certificatesresolvers.cloudflare.acme.dnschallenge.provider=cloudflare
+      - --certificatesresolvers.cloudflare.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53
+
+      - --api.insecure=false
+      - --api.dashboard=true   # Enables the Traefik dashboard
+
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false   # Only route containers with traefik.enable=true
+      - --providers.docker.network=external
+
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.file.watch=true
+
+      - --log.level=INFO
+
+    ports:
+      - 80:80
+      - 443:443
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./traefik/dynamic:/etc/traefik/dynamic:ro
+      - traefik_ssl:/data
+
+  authn-service:
+    image: learn-auth/authn-service
+    build:
+      context: ../../apps/authn-service
+      args:
+        - LEARN_AUTH_CLIENT_ORIGIN
+        - SUPERTOKENS_APP_NAME
+        - SUPERTOKENS_AUTHN_SERVICE_ORIGIN
+        - SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
+        - SUPERTOKENS_API_KEY
+        - SUPERTOKENS_CONNECTION_URI
+        - COOKIE_DOMAIN
+        - COOKIE_SECURE
+
+    environment:
+      - LEARN_AUTH_CLIENT_ORIGIN
+      - SUPERTOKENS_APP_NAME
+      - SUPERTOKENS_AUTHN_SERVICE_ORIGIN
+      - SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
+      - SUPERTOKENS_API_KEY
+      - SUPERTOKENS_CONNECTION_URI
+      - COOKIE_DOMAIN
+      - COOKIE_SECURE
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.authn-service.rule=Host(`${AUTHN_SERVICE_HOST}`)
+      - traefik.http.services.authn-service.loadbalancer.server.port=8000
+
+    networks:
+      - external
+      - internal
+
+  cerbos:
+    image: cerbos/cerbos:latest
+    environment:
+      - CERBOS_LOG_LEVEL=debug
+      - CERBOS_HTTP_PORT=3592
+    command:
+      - server
+      - --set=storage.driver=disk
+      - --set=storage.disk.directory=/app/config/policies
+    volumes:
+      - ../../policies/cerbos:/app/config/policies:ro
+    networks:
+      - internal
+    expose:
+      - 3592
+    ports:
+      - 3592:3592
+
+  learn-auth-client:
+    build:
+      context: ../../apps/learn-auth-client
+      target: runner
+      args:
+        - VITE_SUPERTOKENS_APP_NAME
+        - VITE_SUPERTOKENS_AUTHN_SERVICE_ORIGIN
+        - VITE_SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
+        - VITE_COOKIE_DOMAIN
+        - VITE_NOTE_SERVICE_ORIGIN
+    image: learn-auth/learn-auth-client
+    environment:
+      - VITE_SUPERTOKENS_APP_NAME
+      - VITE_SUPERTOKENS_AUTHN_SERVICE_ORIGIN
+      - VITE_SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
+      - VITE_COOKIE_DOMAIN
+      - VITE_NOTE_SERVICE_ORIGIN
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.learn-auth-client.rule=Host(`${LEARN_AUTH_CLIENT_HOST}`)
+      - traefik.http.services.learn-auth-client.loadbalancer.server.port=8080
+
+volumes:
+  traefik_ssl:
+networks:
+  external:
+    external: true
+  internal:
