@@ -54,19 +54,20 @@ services:
         - --providers.file.watch=true
 
         - --log.level=INFO
-        - --entrypoints.web.http.aliasHeadersStrategy=delete
-
+        - --entrypoints.web.http.aliasHeadersStrategy=reject
+        - --entrypoints.web.http.encodedCharacters.allowEncodedSlash=false
       prod:
         - --entrypoints.web.address=:80
         - --entrypoints.web.http.redirections.entrypoint.to=websecure
         - --entrypoints.web.http.redirections.entrypoint.scheme=https
         - --entrypoints.web.http.redirections.entrypoint.permanent=true
-        - --entrypoints.web.http.aliasHeadersStrategy=delete
+        - --entrypoints.web.http.aliasHeadersStrategy=reject
 
         - --entrypoints.websecure.address=:443
         - --entrypoints.websecure.http.tls=true
         - --entrypoints.websecure.asdefault=true
-        - --entrypoints.websecure.http.aliasHeadersStrategy=delete
+        - --entrypoints.websecure.http.aliasHeadersStrategy=reject
+        - --entrypoints.web.http.encodedCharacters.allowEncodedSlash=false
 
         - --entrypoints.websecure.http.tls.certresolver=cloudflare
         - --certificatesresolvers.cloudflare.acme.email=${ACME_EMAIL}

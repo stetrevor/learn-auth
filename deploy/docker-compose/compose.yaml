@@ -3,7 +3,7 @@
 
 services:
   traefik:
-    image: traefik:v3.7.19
+    image: ghcr.io/traefik/traefik:v3.7.19
     networks:
       - external
     command:
@@ -19,8 +19,8 @@ services:
       - --providers.file.watch=true
 
       - --log.level=INFO
-      - --entrypoints.web.http.aliasHeadersStrategy=delete
-
+      - --entrypoints.web.http.aliasHeadersStrategy=reject
+      - --entrypoints.web.http.encodedCharacters.allowEncodedSlash=false
     ports:
       - 80:80
     volumes:
