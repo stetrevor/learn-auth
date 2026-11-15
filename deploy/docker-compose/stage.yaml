@@ -1,0 +1,53 @@
+# ==============================================================================
+# stageyy Configuration (stage.yaml)
+# Multi-stage structural blueprint. Version-control this file in Git.
+# ==============================================================================
+
+_meta:
+  stages: [dev, prod]
+  consts:
+    authn-service-env:
+      - LEARN_AUTH_CLIENT_ORIGIN
+      - SUPERTOKENS_APP_NAME
+      - SUPERTOKENS_AUTHN_SERVICE_ORIGIN
+      - SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN
+      - SUPERTOKENS_API_KEY
+      - SUPERTOKENS_CONNECTION_URI
+      - COOKIE_DOMAIN
+      - COOKIE_SECURE
+
+services:
+  authn-service:
+    image:
+      dev: learn-auth/authn-service-dev
+      prod: learn-auth/authn-service
+
+    build:
+      context: ../../apps/authn-service
+      dockerfile: Dockerfile
+      target:
+        dev: builder
+      args:
+        prod: ${authn-service-env}
+
+    command:
+      dev:
+        [
+          "/app/.venv/bin/fastapi",
+          "dev",
+          "/app/main.py",
+          "--port",
+          "8000",
+          "--host",
+          "0.0.0.0",
+        ]
+
+    environment:
+      dev: ${authn-service-env}
+      prod: ${authn-service-env}
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.authn-service.rule=Host(`${AUTHN_SERVICE_HOST}`)
+      - traefik.http.routers.authn-service.entrypoints=web
+      - traefik.http.services.authn-service.loadbalancer.server.port=8000

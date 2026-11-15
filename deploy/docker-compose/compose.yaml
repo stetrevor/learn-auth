@@ -1,30 +1,21 @@
+# Auto-generated configuration for stage: dev
+# DO NOT EDIT DIRECTLY. Manage via stage.yaml
+
 services:
-  traefik:
-    image: traefik:latest
-    networks:
-      - external
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-      - ./traefik/dynamic:/etc/traefik/dynamic:ro
-    labels:
-      traefik.enable: "true"
-      traefik.http.routers.dashboard.rule: "Host(`${TRAEFIK_DASHBOARD_HOST}`)"
-      traefik.http.routers.dashboard.service: "api@internal"
-
-  learn-auth-client:
-    build:
-      context: ../../apps/learn-auth-client
-      dockerfile: Dockerfile
-    networks:
-      - external
-    labels:
-      traefik.enable: "true"
-      traefik.http.routers.learn-auth-client.rule: "Host(`${LEARN_AUTH_CLIENT_HOST}`)"
-
   authn-service:
+    image: learn-auth/authn-service-dev
     build:
       context: ../../apps/authn-service
       dockerfile: Dockerfile
+      target: builder
+    command:
+      - "/app/.venv/bin/fastapi"
+      - "dev"
+      - "/app/main.py"
+      - "--port"
+      - "8000"
+      - "--host"
+      - "0.0.0.0"
     environment:
       - LEARN_AUTH_CLIENT_ORIGIN
       - SUPERTOKENS_APP_NAME
@@ -34,101 +25,8 @@ services:
       - SUPERTOKENS_CONNECTION_URI
       - COOKIE_DOMAIN
       - COOKIE_SECURE
-    depends_on:
-      - supertokens-core
-    networks:
-      - external
-      - internal
     labels:
-      traefik.enable: "true"
-      traefik.http.routers.authn-service.rule: "Host(`${AUTHN_SERVICE_HOST}`)"
-      traefik.http.services.authn-service.loadbalancer.server.port: "8000"
-
-  note-service:
-    build:
-      context: ../../apps/note-service
-      dockerfile: Dockerfile
-    environment:
-      - COOKIE_DOMAIN
-      - COOKIE_SECURE
-      - LEARN_AUTH_CLIENT_ORIGIN
-      - POSTGRES_HOST
-      - POSTGRES_PORT
-      - POSTGRES_USER
-      - POSTGRES_PASSWORD
-      - POSTGRES_DATABASE_NAME_NOTE_SERVICE
-    depends_on:
-      postgres:
-        condition: service_healthy
-      cerbos:
-        condition: service_started
-    networks:
-      - external
-      - internal
-    labels:
-      traefik.enable: "true"
-      traefik.http.routers.note-service-options.rule: "Host(`${NOTE_SERVICE_HOST}`) && Method(`OPTIONS`)"
-      traefik.http.routers.note-service-options.service: "note-service"
-      traefik.http.routers.note-service.rule: "Host(`${NOTE_SERVICE_HOST}`)"
-      traefik.http.routers.note-service.middlewares: "authn-service-forward-auth@file"
-      traefik.http.services.note-service.loadbalancer.server.port: "8000"
-
-  supertokens-core:
-    image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
-    environment:
-      - API_KEYS
-      - POSTGRES_HOST
-      - POSTGRES_PORT
-      - POSTGRES_USER
-      - POSTGRES_PASSWORD
-      - POSTGRES_DATABASE_NAME
-    depends_on:
-      postgres:
-        condition: service_healthy
-    networks:
-      - internal
-
-  postgres:
-    image: postgres:16
-    restart: unless-stopped
-    environment:
-      - POSTGRES_USER
-      - POSTGRES_PASSWORD
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
-    healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d postgres" ]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
-    networks:
-      - internal
-
-  cerbos:
-    image: cerbos/cerbos:latest
-    environment:
-      - CERBOS_LOG_LEVEL=debug
-      - CERBOS_HTTP_PORT=3592
-    command:
-      - server
-      - --set=storage.driver=disk
-      - --set=storage.disk.directory=/app/config/policies
-    volumes:
-      - ../../policies/cerbos:/app/config/policies:ro
-    expose:
-      - "3592"
-    networks:
-      - internal
-
-networks:
-  external:
-    name: external
-    driver: bridge
-  internal:
-    name: internal
-    driver: bridge
-
-volumes:
-  pgdata:
+      - traefik.enable=true
+      - traefik.http.routers.authn-service.rule=Host(`${AUTHN_SERVICE_HOST}`)
+      - traefik.http.routers.authn-service.entrypoints=web
+      - traefik.http.services.authn-service.loadbalancer.server.port=8000
