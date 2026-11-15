@@ -17,6 +17,83 @@ _meta:
       - COOKIE_SECURE
 
 services:
+  traefik:
+    image: traefik:latest
+    restart:
+      prod: unless-stopped
+    security_opt:
+      prod: no-new-privileges:true
+    networks:
+      - external
+    command:
+      dev:
+        - --entrypoints.web.address=:80
+
+        - --api.insecure=false # Enables the Traefik dashboard
+        - --api.dashboard=true # Enables the Traefik dashboard
+        - --providers.docker=true
+        - --providers.docker.exposedbydefault=false # Only route containers with traefik.enable=true
+        - --providers.docker.network=external
+
+        - --providers.file.directory=/etc/traefik/dynamic
+        - --providers.file.watch=true
+
+        - --log.level=INFO
+      prod:
+        - --entrypoints.web.address=:80
+        - --entrypoints.web.http.redirections.entrypoint.to=websecure
+        - --entrypoints.web.http.redirections.entrypoint.scheme=https
+        - --entrypoints.web.http.redirections.entrypoint.permanent=true
+        - --entrypoints.web.http.aliasHeadersStrategy=delete
+
+        - --entrypoints.websecure.address=:443
+        - --entrypoints.websecure.http.tls=true
+        - --entrypoints.websecure.asdefault=true
+        - --entrypoints.websecure.http.aliasHeadersStrategy=delete
+
+        - --entrypoints.websecure.http.tls.certresolver=cloudflare
+        - --certificatesresolvers.cloudflare.acme.email=${ACME_EMAIL}
+        - --certificatesresolvers.cloudflare.acme.storage=/data/acme.json
+        - --certificatesresolvers.cloudflare.acme.dnschallenge=true
+        - --certificatesresolvers.cloudflare.acme.dnschallenge.provider=cloudflare
+        - --certificatesresolvers.cloudflare.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53
+
+        - --api.insecure=false
+        - --api.dashboard=true # Enables the Traefik dashboard
+
+        - --providers.docker=true
+        - --providers.docker.exposedbydefault=false # Only route containers with traefik.enable=true
+        - --providers.docker.network=external
+
+        - --providers.file.directory=/etc/traefik/dynamic
+        - --providers.file.watch=true
+
+        - --log.level=INFO
+
+        - --entrypoints.web.http.aliasHeadersStrategy=delete
+    ports:
+      dev:
+        - 80:80
+      prod:
+        - 80:80
+        - 443:443
+
+    volumes:
+      dev:
+        # Allows Traefik to listen to Docker events for dynamic routing
+        - /var/run/docker.sock:/var/run/docker.sock
+        - ./traefik/dynamic:/etc/traefik/dynamic:ro
+      prod:
+        - /var/run/docker.sock:/var/run/docker.sock
+        - ./traefik/dynamic:/etc/traefik/dynamic:ro
+        - traefik_ssl:/data
+
+    labels:
+      dev:
+        - traefik.enable=true
+        - traefik.http.routers.dashboard.rule=Host(`${TRAEFIK_DASHBOARD_HOST}`)
+        - traefik.http.routers.dashboard.service=api@internal
+
   authn-service:
     image:
       dev: learn-auth/authn-service-dev
@@ -48,6 +125,18 @@ services:
 
     labels:
       - traefik.enable=true
-      - traefik.http.routers.authn-service.rule=Host(`${AUTHN_SERVICE_HOST}`)
-      - traefik.http.routers.authn-service.entrypoints=web
-      - traefik.http.services.authn-service.loadbalancer.server.port=8000
+      - traefik.http.routers.dashboard.rule=Host(`${TRAEFIK_DASHBOARD_HOST}`)
+      - traefik.http.routers.dashboard.service=api@internal
+
+    networks:
+      - external
+      - internal
+
+volumes:
+  prod:
+    traefik_ssl:
+
+networks:
+  external:
+    external: true
+  internal:

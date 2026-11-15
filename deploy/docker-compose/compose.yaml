@@ -2,6 +2,34 @@
 # DO NOT EDIT DIRECTLY. Manage via stage.yaml
 
 services:
+  traefik:
+    image: traefik:latest
+    networks:
+      - external
+    command:
+      - --entrypoints.web.address=:80
+
+      - --api.insecure=false   # Enables the Traefik dashboard
+      - --api.dashboard=true   # Enables the Traefik dashboard
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false   # Only route containers with traefik.enable=true
+      - --providers.docker.network=external
+
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.file.watch=true
+
+      - --log.level=INFO
+    ports:
+      - 80:80
+    volumes:
+        # Allows Traefik to listen to Docker events for dynamic routing
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./traefik/dynamic:/etc/traefik/dynamic:ro
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.dashboard.rule=Host(`${TRAEFIK_DASHBOARD_HOST}`)
+      - traefik.http.routers.dashboard.service=api@internal
+
   authn-service:
     image: learn-auth/authn-service-dev
     build:
@@ -16,6 +44,7 @@ services:
       - "8000"
       - "--host"
       - "0.0.0.0"
+
     environment:
       - LEARN_AUTH_CLIENT_ORIGIN
       - SUPERTOKENS_APP_NAME
@@ -27,6 +56,14 @@ services:
       - COOKIE_SECURE
     labels:
       - traefik.enable=true
-      - traefik.http.routers.authn-service.rule=Host(`${AUTHN_SERVICE_HOST}`)
-      - traefik.http.routers.authn-service.entrypoints=web
-      - traefik.http.services.authn-service.loadbalancer.server.port=8000
+      - traefik.http.routers.dashboard.rule=Host(`${TRAEFIK_DASHBOARD_HOST}`)
+      - traefik.http.routers.dashboard.service=api@internal
+
+    networks:
+      - external
+      - internal
+
+networks:
+  external:
+    external: true
+  internal:
