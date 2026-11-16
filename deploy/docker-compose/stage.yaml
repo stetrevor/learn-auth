@@ -281,8 +281,12 @@ services:
     networks:
       - internal
     volumes:
-      - pgdata-dev:/var/lib/postgresql/data
-      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+      dev:
+        - pgdata-dev:/var/lib/postgresql/data
+        - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+      prod:
+        - pgdata:/var/lib/postgresql/data
+        - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
       test:
         [
