@@ -329,7 +329,5 @@ volumes:
 
 networks:
   external:
-    dev:
-      external: true
-    prod:
+    name: external
   internal:

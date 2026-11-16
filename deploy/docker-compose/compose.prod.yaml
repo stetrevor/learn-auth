@@ -225,4 +225,5 @@ volumes:
   pgdata:
 networks:
   external:
+    name: external
   internal:
