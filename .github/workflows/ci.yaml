@@ -39,7 +39,7 @@ jobs:
 
             - name: Validate Cerbos Policies
               uses: cerbos/cerbos-setup-action@v1
-            - run: cerbos compile apps/cerbos/policies --tests=apps/cerbos/tests
+            - run: cerbos compile policies/cerbos --tests=policies/cerbos
 
     build-and-scan:
         name: Build & Scan (${{ matrix.service }})
