@@ -1,9 +1,0 @@
-http:
-  middlewares:
-    authn-service-forward-auth:
-      forwardAuth:
-        address: "http://authn-service:8000/auth/verify-session"
-        trustForwardHeader: true
-        authResponseHeaders:
-          - "X-Authenticated-User-Id"
-        maxResponseBodySize: 1048576
