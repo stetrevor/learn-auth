@@ -9,6 +9,8 @@ services:
       - no-new-privileges=true
     networks:
       - external
+    environment:
+      - CLOUDFARE_DNS_API_TOKEN
     command:
       - --entrypoints.web.address=:80
       - --entrypoints.web.http.redirections.entrypoint.to=websecure
