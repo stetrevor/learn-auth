@@ -224,6 +224,4 @@ volumes:
   traefik_ssl:
   pgdata:
 networks:
-  external:
-    external: true
   internal:

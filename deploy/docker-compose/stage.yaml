@@ -329,5 +329,6 @@ volumes:
 
 networks:
   external:
-    external: true
+    dev:
+      external: true
   internal:
