@@ -177,7 +177,6 @@ services:
       - traefik.http.routers.note-service-options.service=note-service
 
       - traefik.http.routers.note-service.rule=Host(`${NOTE_SERVICE_HOST}`)
-      - traefik.http.routers.note-service.entrypoints=web
       - traefik.http.services.note-service.loadbalancer.server.port=8000
 
       - traefik.http.routers.note-service.middlewares=authn-service-forward-auth@file
