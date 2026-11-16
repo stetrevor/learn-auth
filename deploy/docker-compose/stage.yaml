@@ -43,7 +43,7 @@ services:
       - external
     environment:
       prod:
-        - CLOUDFARE_DNS_API_TOKEN
+        - CLOUDFLARE_DNS_API_TOKEN
     command:
       dev:
         - --entrypoints.web.address=:80
