@@ -10,7 +10,7 @@ services:
     networks:
       - external
     environment:
-      - CLOUDFARE_DNS_API_TOKEN
+      - CLOUDFLARE_DNS_API_TOKEN
     command:
       - --entrypoints.web.address=:80
       - --entrypoints.web.http.redirections.entrypoint.to=websecure
@@ -32,10 +32,10 @@ services:
       - --certificatesresolvers.cloudflare.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53
 
       - --api.insecure=false
-      - --api.dashboard=true   # Enables the Traefik dashboard
+      - --api.dashboard=true # Enables the Traefik dashboard
 
       - --providers.docker=true
-      - --providers.docker.exposedbydefault=false   # Only route containers with traefik.enable=true
+      - --providers.docker.exposedbydefault=false # Only route containers with traefik.enable=true
       - --providers.docker.network=external
 
       - --providers.file.directory=/etc/traefik/dynamic
