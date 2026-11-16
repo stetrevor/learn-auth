@@ -37,7 +37,8 @@ services:
     restart:
       prod: unless-stopped
     security_opt:
-      prod: no-new-privileges:true
+      prod:
+        - no-new-privileges=true
     networks:
       - external
     command:

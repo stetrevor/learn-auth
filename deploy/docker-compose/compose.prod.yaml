@@ -3,9 +3,10 @@
 
 services:
   traefik:
-    image: traefik:latest
+    image: ghcr.io/traefik/traefik:v3.7.19
     restart: unless-stopped
-    security_opt: no-new-privileges:true
+    security_opt:
+      - no-new-privileges=true
     networks:
       - external
     command:
@@ -13,12 +14,13 @@ services:
       - --entrypoints.web.http.redirections.entrypoint.to=websecure
       - --entrypoints.web.http.redirections.entrypoint.scheme=https
       - --entrypoints.web.http.redirections.entrypoint.permanent=true
-      - --entrypoints.web.http.aliasHeadersStrategy=delete
+      - --entrypoints.web.http.aliasHeadersStrategy=reject
 
       - --entrypoints.websecure.address=:443
       - --entrypoints.websecure.http.tls=true
       - --entrypoints.websecure.asdefault=true
-      - --entrypoints.websecure.http.aliasHeadersStrategy=delete
+      - --entrypoints.websecure.http.aliasHeadersStrategy=reject
+      - --entrypoints.web.http.encodedCharacters.allowEncodedSlash=false
 
       - --entrypoints.websecure.http.tls.certresolver=cloudflare
       - --certificatesresolvers.cloudflare.acme.email=${ACME_EMAIL}
@@ -80,8 +82,12 @@ services:
       - external
       - internal
 
+    depends_on:
+      supertokens:
+        condition: service_healthy
+
   cerbos:
-    image: cerbos/cerbos:latest
+    image: cerbos/cerbos:0.57.0
     environment:
       - CERBOS_LOG_LEVEL=debug
       - CERBOS_HTTP_PORT=3592
@@ -97,6 +103,15 @@ services:
       - 3592
     ports:
       - 3592:3592
+    healthcheck:
+      test:
+        - "CMD"
+        - "/cerbos"
+        - "healthcheck"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   learn-auth-client:
     build:
@@ -120,8 +135,94 @@ services:
       - traefik.http.routers.learn-auth-client.rule=Host(`${LEARN_AUTH_CLIENT_HOST}`)
       - traefik.http.services.learn-auth-client.loadbalancer.server.port=8080
 
+    networks:
+      - external
+
+  note-service:
+    image: learn-auth/note-service
+    build:
+      context: ../../apps/note-service
+      args:
+        - COOKIE_DOMAIN
+        - COOKIE_SECURE
+        - LEARN_AUTH_CLIENT_ORIGIN
+        - POSTGRES_HOST
+        - POSTGRES_PORT
+        - POSTGRES_USER
+        - POSTGRES_PASSWORD
+        - POSTGRES_DATABASE_NAME_NOTE_SERVICE
+    environment:
+      - COOKIE_DOMAIN
+      - COOKIE_SECURE
+      - LEARN_AUTH_CLIENT_ORIGIN
+      - POSTGRES_HOST
+      - POSTGRES_PORT
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD
+      - POSTGRES_DATABASE_NAME_NOTE_SERVICE
+    networks:
+      - external
+      - internal
+    depends_on:
+      cerbos:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+
+      - traefik.http.routers.note-service-options.rule=Host(`${NOTE_SERVICE_HOST}`) && Method(`OPTIONS`)
+      - traefik.http.routers.note-service-options.service=note-service
+
+      - traefik.http.routers.note-service.rule=Host(`${NOTE_SERVICE_HOST}`)
+      - traefik.http.routers.note-service.entrypoints=web
+      - traefik.http.services.note-service.loadbalancer.server.port=8000
+
+      - traefik.http.routers.note-service.middlewares=authn-service-forward-auth@file
+
+  postgres:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD
+    restart: unless-stopped
+    networks:
+      - internal
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "pg_isready -U ${POSTGRES_USER} -d postgres"
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  supertokens:
+    image: supertokens/supertokens-postgresql:12.5.0
+    environment:
+      - POSTGRESQL_CONNECTION_URI=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DATABASE_NAME_SUPERTOKENS}
+      - API_KEYS
+    restart: unless-stopped
+    networks:
+      - internal
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "curl -f http://localhost:3567/hello || exit 1"
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   traefik_ssl:
+  pgdata:
 networks:
   external:
     external: true
