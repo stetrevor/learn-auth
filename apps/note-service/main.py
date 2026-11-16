@@ -1,6 +1,6 @@
+from contextlib import asynccontextmanager
 from typing import Annotated
 
-from contextlib import asynccontextmanager
 from authz import RequireNotePermission, cerbos_client
 from database import Base, engine, get_db
 from fastapi import Depends, FastAPI, Header, HTTPException, status
@@ -8,15 +8,61 @@ from fastapi.middleware.cors import CORSMiddleware
 from models import Note
 from pydantic import BaseModel
 from settings import settings
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
+
+MAX_NOTES_PER_USER = 10
+SYSTEM_USER_ID = "system"
+
+
+async def ensure_system_note(db: AsyncSession) -> None:
+    existing = await db.scalar(
+        select(Note.id).where(Note.user_id == SYSTEM_USER_ID).limit(1)
+    )
+    if existing is None:
+        db.add(
+            Note(
+                user_id=SYSTEM_USER_ID,
+                title="Architecture Overview (Cerbos Policy Demo)",
+                content=(
+                    "This public note is owned by 'system'. Cerbos allows any authenticated "
+                    "user to read it (is_public == true), but blocks Edit and Delete with "
+                    "403 Forbidden because author_id != principal.id."
+                ),
+                is_public=True,
+            )
+        )
+        await db.commit()
+
+
+async def ensure_user_starter_note(db: AsyncSession, user_id: str) -> None:
+    user_note_count = await db.scalar(
+        select(func.count(Note.id)).where(Note.user_id == user_id)
+    )
+    if (user_note_count or 0) == 0:
+        db.add(
+            Note(
+                user_id=user_id,
+                title="Welcome to Your Demo Workspace",
+                content=(
+                    "You own this private note—try editing or deleting it, or create a new note. "
+                    "Then try editing the amber-badged public note to see Cerbos deny unauthorized writes."
+                ),
+                is_public=False,
+            )
+        )
+        await db.commit()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Create database tables on startup
+    # Create database tables and seed the read-only public system note on startup
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+
+    async with AsyncSession(engine) as db:
+        await ensure_system_note(db)
+
     yield
 
     await engine.dispose()
@@ -56,6 +102,8 @@ async def list_notes(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing user identity"
         )
 
+    await ensure_user_starter_note(db, x_user_id)
+
     query = (
         select(Note)
         .where(or_(Note.user_id == x_user_id, Note.is_public.is_(True)))
@@ -76,6 +124,15 @@ async def create_note(
     if not x_user_id:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing user identity"
+        )
+
+    current_count = await db.scalar(
+        select(func.count(Note.id)).where(Note.user_id == x_user_id)
+    )
+    if (current_count or 0) >= MAX_NOTES_PER_USER:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=f"Note limit reached ({MAX_NOTES_PER_USER} max per account).",
         )
 
     new_note = Note(

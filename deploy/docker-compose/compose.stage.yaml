@@ -4,7 +4,7 @@
 # ==============================================================================
 
 _meta:
-  stages: [dev, prod]
+  stages: [ dev, prod ]
   consts:
     authn-service-env:
       - LEARN_AUTH_CLIENT_ORIGIN
@@ -128,17 +128,17 @@ services:
         dev: ${authn-service-env}
         prod: ${authn-service-env}
 
-    command:
+    develop:
       dev:
-        [
-          "/app/.venv/bin/fastapi",
-          "dev",
-          "/app/main.py",
-          "--port",
-          "8000",
-          "--host",
-          "0.0.0.0",
-        ]
+        watch:
+          - action: sync
+            path: ../../apps/authn-service
+            target: /app
+          - action: rebuild
+            path: ../../apps/authn-service/pyproject.toml
+
+    command:
+      dev: [ "/app/.venv/bin/fastapi", "dev", "/app/main.py", "--port", "8000", "--host", "0.0.0.0" ]
 
     environment:
       dev: ${authn-service-env}
@@ -180,7 +180,7 @@ services:
     ports:
       - 3592:3592
     healthcheck:
-      test: ["CMD", "/cerbos", "healthcheck"]
+      test: [ "CMD", "/cerbos", "healthcheck" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -203,12 +203,12 @@ services:
       dev:
         watch:
           - action: sync
-            path: .
+            path: ../../apps/learn-auth-client
             target: /app
           - action: rebuild
-            path: package.json
+            path: ../../apps/learn-auth-client/package.json
           - action: rebuild
-            path: package-lock.json
+            path: ../../apps/learn-auth-client/package-lock.json
 
     environment: ${learn-auth-client-env}
     labels:
@@ -236,24 +236,15 @@ services:
       args:
         prod: ${note-service-env}
     command:
-      dev:
-        [
-          "/app/.venv/bin/fastapi",
-          "dev",
-          "/app/main.py",
-          "--port",
-          "8000",
-          "--host",
-          "0.0.0.0",
-        ]
+      dev: [ "/app/.venv/bin/fastapi", "dev", "/app/main.py", "--port", "8000", "--host", "0.0.0.0" ]
     develop:
       dev:
         watch:
           - action: sync
-            path: .
+            path: ../../apps/note-service
             target: /app
           - action: rebuild
-            path: ./pyproject.toml
+            path: ../../apps/note-service/pyproject.toml
     environment: ${note-service-env}
     networks:
       - external
@@ -290,11 +281,7 @@ services:
         - pgdata:/var/lib/postgresql/data
         - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "pg_isready -U ${POSTGRES_USER} -d postgres",
-        ]
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d postgres" ]
       interval: 5s
       timeout: 5s
       retries: 5
