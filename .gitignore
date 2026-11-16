@@ -32,3 +32,8 @@ terraform.rc
 env.yaml
 
 TODO.md
+
+# Ignore generated Docker Compose files, keep stageyy blueprint
+compose.yaml
+compose.*.yaml
+!compose.stage.yaml
