@@ -1,5 +1,5 @@
 # Install uv
-FROM dhi.io/python:3.13-dev AS builder
+FROM dhi.io/python:3.13.18-debian13-dev AS builder
 COPY --from=dhi.io/uv:0 /uv /uvx /bin/
 
 # Use the system Python across both stages
@@ -20,7 +20,7 @@ COPY . /app
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-editable
 
-FROM dhi.io/python:3.13
+FROM dhi.io/python:3.13.18-debian13
 
 WORKDIR /app
 

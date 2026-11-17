@@ -1,5 +1,5 @@
 # Stage 1: Base
-FROM dhi.io/node:24-alpine3.21-dev AS base
+FROM dhi.io/node:24.4.1-alpine3.21-dev AS base
 
 # Set the working directory inside the container
 WORKDIR /app
