@@ -1,14 +1,12 @@
-import os
 from typing import Annotated
-from fastapi import Depends, Header, HTTPException, status
-from sqlalchemy.ext.asyncio import AsyncSession
+
 from cerbos.sdk.client import AsyncCerbosClient
 from cerbos.sdk.model import Principal, Resource
-
 from database import get_db
+from fastapi import Depends, Header, HTTPException, status
 from models import Note
-
 from settings import settings
+from sqlalchemy.ext.asyncio import AsyncSession
 
 cerbos_client = AsyncCerbosClient(settings.cerbos_host, tls_verify=False)
 

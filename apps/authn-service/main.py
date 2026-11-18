@@ -1,7 +1,9 @@
 import secrets
 
 from fastapi import Depends, FastAPI, Request, Response
+from settings import settings
 from starlette.middleware.cors import CORSMiddleware
+from supertokens import initSupertokens
 from supertokens_python import get_all_cors_headers
 from supertokens_python.asyncio import list_users_by_account_info
 from supertokens_python.framework.fastapi import get_middleware
@@ -12,10 +14,9 @@ from supertokens_python.recipe.session.asyncio import create_new_session
 from supertokens_python.recipe.session.framework.fastapi import verify_session
 from supertokens_python.types.base import AccountInfoInput
 
-import supertokens
-from settings import settings
-
 DEMO_EMAIL = "demo@trevorops.dev"
+
+initSupertokens()
 
 app = FastAPI()
 

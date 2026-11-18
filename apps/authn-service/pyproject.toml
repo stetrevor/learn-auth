@@ -13,3 +13,8 @@ dependencies = [
 members = [
     "tempfastapi",
 ]
+
+[tool.uv]
+override-dependencies = [
+    "cryptography>=50.0.2; sys_platform == 'linux'",
+]
