@@ -20,5 +20,15 @@
         "**/node_modules": true,
         "**/__pycache__": true,
         "**/.terraform": true
-    }
+    },
+    "python-envs.pythonProjects": [
+        {
+            "path": "apps/authn-service",
+            "envManager": "ms-python.python:venv"
+        },
+        {
+            "path": "apps/note-service",
+            "envManager": "ms-python.python:venv"
+        }
+    ]
 }
