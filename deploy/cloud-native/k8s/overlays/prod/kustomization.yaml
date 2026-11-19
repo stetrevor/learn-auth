@@ -9,7 +9,7 @@ images:
     newTag: main-20261119083709-55bcdf3 # {"$imagepolicy": "flux-system:authn-service:tag"}
   - name: note-service
     newName: ghcr.io/stetrevor/learn-auth/note-service
-    newTag: latest # {"$imagepolicy": "flux-system:note-service:tag"}
+    newTag: main-20261119083705-55bcdf3 # {"$imagepolicy": "flux-system:note-service:tag"}
 patches:
   - patch: |-
       apiVersion: v1
