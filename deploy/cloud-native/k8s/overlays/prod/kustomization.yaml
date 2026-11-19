@@ -1,19 +1,15 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-
 namespace: learn-auth
-
 resources:
   - ../../base
-
 images:
   - name: authn-service
     newName: ghcr.io/stetrevor/learn-auth/authn-service
-    newTag: latest # {"$imagepolicy": "flux-system:authn-service:tag"}
+    newTag: main-20261119083709-55bcdf3 # {"$imagepolicy": "flux-system:authn-service:tag"}
   - name: note-service
     newName: ghcr.io/stetrevor/learn-auth/note-service
     newTag: latest # {"$imagepolicy": "flux-system:note-service:tag"}
-
 patches:
   - patch: |-
       apiVersion: v1
