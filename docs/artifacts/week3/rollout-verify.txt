@@ -1,0 +1,5 @@
+authn-service-65c45dd6f4-7qm7c	ghcr.io/stetrevor/learn-auth/authn-service:main-20261119083709-55bcdf3
+cerbos-64bc54c898-d7cmp	ghcr.io/cerbos/cerbos:latest
+note-service-8845fff6f-6dmw6	ghcr.io/stetrevor/learn-auth/note-service:main-20261119083705-55bcdf3
+note-service-8845fff6f-c7sv7	ghcr.io/stetrevor/learn-auth/note-service:main-20261119083705-55bcdf3
+supertokens-core-7bfb9c4686-9gmbk	registry.supertokens.io/supertokens/supertokens-postgresql:latest

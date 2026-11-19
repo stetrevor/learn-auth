@@ -1,0 +1,28 @@
+NAME                         	LAST SCAN                	SUSPENDED	READY	MESSAGE                                                                                                              
+imagerepository/authn-service	2026-11-19T18:42:56+08:00	False    	True 	successful scan: found 19 tags with checksum sha256:c68af6ba569eedd3e4e9a6abdb59cab54747b3ba7e71afd2f86878a63cb4362d	
+imagerepository/note-service 	2026-11-19T18:42:57+08:00	False    	True 	successful scan: found 18 tags with checksum sha256:28ff8970ac6b19aaf54b75c37d3bf5c15b16f3321a150779236eec5bc456388b	
+
+NAME                     	IMAGE                                     	TAG                        	READY	MESSAGE                                                                                                 
+imagepolicy/authn-service	ghcr.io/stetrevor/learn-auth/authn-service	main-20261119083709-55bcdf3	True 	Latest image tag for ghcr.io/stetrevor/learn-auth/authn-service resolved to main-20261119083709-55bcdf3	
+imagepolicy/note-service 	ghcr.io/stetrevor/learn-auth/note-service 	main-20261119083705-55bcdf3	True 	Latest image tag for ghcr.io/stetrevor/learn-auth/note-service resolved to main-20261119083705-55bcdf3 	
+
+NAME                                   	LAST RUN                 	SUSPENDED	READY	MESSAGE               
+imageupdateautomation/learn-auth-images	2026-11-19T18:43:27+08:00	False    	True 	repository up-to-date	
+
+commit 2e8579a1f68de3cc85b1c947bbb596b89feac3c9
+Author: fluxcdbot <fluxcdbot@users.noreply.github.com>
+Date:   Thu Nov 19 10:41:58 2026 +0000
+
+    chore(gitops): update images [skip ci]
+
+ deploy/cloud-native/k8s/overlays/prod/kustomization.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit a970cf429d9c2347051e12c0adfc1546b1e7853a
+Author: fluxcdbot <fluxcdbot@users.noreply.github.com>
+Date:   Thu Nov 19 10:41:57 2026 +0000
+
+    chore(gitops): update images [skip ci]
+
+ deploy/cloud-native/k8s/overlays/prod/kustomization.yaml | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
