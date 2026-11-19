@@ -1,0 +1,614 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: learn-auth-quota
+  namespace: learn-auth
+spec:
+  hard:
+    limits.cpu: 3000m
+    limits.memory: 2560Mi
+    pods: "12"
+    requests.cpu: 1500m
+    requests.memory: 1400Mi
+---
+apiVersion: v1
+data:
+  COOKIE_DOMAIN: .trevorops.dev
+  COOKIE_SECURE: "true"
+  LEARN_AUTH_CLIENT_ORIGIN: https://notes.trevorops.dev
+  SUPERTOKENS_APP_NAME: learn-auth
+  SUPERTOKENS_AUTHN_SERVICE_ORIGIN: https://authn-service.trevorops.dev
+  SUPERTOKENS_CONNECTION_URI: http://supertokens-core:3567
+  SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN: https://notes.trevorops.dev
+kind: ConfigMap
+metadata:
+  name: authn-service-config
+  namespace: learn-auth
+---
+apiVersion: v1
+data:
+  note.yaml: |
+    ---
+    apiVersion: api.cerbos.dev/v1
+    resourcePolicy:
+      resource: "note"
+      version: "default"
+      rules:
+        # 1. Any authenticated user can create a note
+        - actions: ["create"]
+          effect: EFFECT_ALLOW
+          roles: ["*"]
+
+        # 2. Authenticated users can read public notes OR their own notes
+        - actions: ["read"]
+          effect: EFFECT_ALLOW
+          roles: ["*"]
+          condition:
+            match:
+              any:
+                of:
+                  - expr: request.resource.attr.is_public == true
+                  - expr: request.resource.attr.author_id == request.principal.id
+
+        # 3. Only the author can update or delete
+        - actions: ["update", "delete"]
+          effect: EFFECT_ALLOW
+          roles: ["*"]
+          condition:
+            match:
+              expr: request.resource.attr.author_id == request.principal.id
+kind: ConfigMap
+metadata:
+  name: cerbos-policies-6g46c2f927
+  namespace: learn-auth
+---
+apiVersion: v1
+data:
+  CERBOS_HOST: http://cerbos:3592
+  COOKIE_DOMAIN: .trevorops.dev
+  COOKIE_SECURE: "true"
+  LEARN_AUTH_CLIENT_ORIGIN: https://notes.trevorops.dev
+kind: ConfigMap
+metadata:
+  name: note-service-config
+  namespace: learn-auth
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: authn-service
+  namespace: learn-auth
+spec:
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000
+  selector:
+    app: authn-service
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cerbos
+  namespace: learn-auth
+spec:
+  ports:
+  - name: http
+    port: 3592
+    targetPort: 3592
+  - name: grpc
+    port: 3593
+    targetPort: 3593
+  selector:
+    app: cerbos
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: note-service
+  namespace: learn-auth
+spec:
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000
+  selector:
+    app: note-service
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: supertokens-core
+  namespace: learn-auth
+spec:
+  ports:
+  - name: http
+    port: 3567
+    targetPort: 3567
+  selector:
+    app: supertokens-core
+  type: ClusterIP
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: learn-auth-defaults
+  namespace: learn-auth
+spec:
+  limits:
+  - default:
+      cpu: 250m
+      memory: 256Mi
+    defaultRequest:
+      cpu: 50m
+      memory: 96Mi
+    type: Container
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: authn-service
+  name: authn-service
+  namespace: learn-auth
+spec:
+  selector:
+    matchLabels:
+      app: authn-service
+  template:
+    metadata:
+      labels:
+        app: authn-service
+    spec:
+      containers:
+      - env:
+        - name: SUPERTOKENS_API_KEY
+          valueFrom:
+            secretKeyRef:
+              key: SUPERTOKENS_API_KEY
+              name: learn-auth-secret
+        envFrom:
+        - configMapRef:
+            name: authn-service-config
+        image: ghcr.io/stetrevor/learn-auth/authn-service:latest
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /openapi.json
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 20
+        name: authn-service
+        ports:
+        - containerPort: 8000
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /openapi.json
+            port: 8000
+          initialDelaySeconds: 3
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 384Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: false
+          runAsNonRoot: true
+      imagePullSecrets:
+      - name: ghcr-secret
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: cerbos
+  name: cerbos
+  namespace: learn-auth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cerbos
+  template:
+    metadata:
+      labels:
+        app: cerbos
+    spec:
+      containers:
+      - args:
+        - server
+        - --set=storage.disk.directory=/policies
+        image: ghcr.io/cerbos/cerbos:latest
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          httpGet:
+            path: /_cerbos/health
+            port: 3592
+          initialDelaySeconds: 10
+          periodSeconds: 20
+        name: cerbos
+        ports:
+        - containerPort: 3592
+          name: http
+        - containerPort: 3593
+          name: grpc
+        readinessProbe:
+          httpGet:
+            path: /_cerbos/health
+            port: 3592
+          initialDelaySeconds: 3
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 96Mi
+        volumeMounts:
+        - mountPath: /policies
+          name: policies
+          readOnly: true
+      volumes:
+      - configMap:
+          name: cerbos-policies-6g46c2f927
+        name: policies
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: note-service
+  name: note-service
+  namespace: learn-auth
+spec:
+  selector:
+    matchLabels:
+      app: note-service
+  template:
+    metadata:
+      labels:
+        app: note-service
+    spec:
+      containers:
+      - env:
+        - name: POSTGRES_HOST
+          valueFrom:
+            secretKeyRef:
+              key: POSTGRESQL_HOST
+              name: learn-auth-secret
+        - name: POSTGRES_PORT
+          valueFrom:
+            secretKeyRef:
+              key: POSTGRESQL_PORT
+              name: learn-auth-secret
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              key: POSTGRESQL_USER
+              name: learn-auth-secret
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: POSTGRESQL_PASSWORD
+              name: learn-auth-secret
+        - name: POSTGRES_DATABASE_NAME_NOTE_SERVICE
+          valueFrom:
+            secretKeyRef:
+              key: POSTGRESQL_DATABASE_NAME_NOTE_SERVICE
+              name: learn-auth-secret
+        envFrom:
+        - configMapRef:
+            name: note-service-config
+        image: ghcr.io/stetrevor/learn-auth/note-service:latest
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /openapi.json
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 20
+        name: note-service
+        ports:
+        - containerPort: 8000
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /openapi.json
+            port: 8000
+          initialDelaySeconds: 3
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 384Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: false
+          runAsNonRoot: true
+      imagePullSecrets:
+      - name: ghcr-secret
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: supertokens-core
+  name: supertokens-core
+  namespace: learn-auth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: supertokens-core
+  template:
+    metadata:
+      labels:
+        app: supertokens-core
+    spec:
+      containers:
+      - env:
+        - name: API_KEYS
+          valueFrom:
+            secretKeyRef:
+              key: API_KEYS
+              name: learn-auth-secret
+        - name: POSTGRES_HOST
+          valueFrom:
+            secretKeyRef:
+              key: POSTGRESQL_HOST
+              name: learn-auth-secret
+        - name: POSTGRES_PORT
+          valueFrom:
+            secretKeyRef:
+              key: POSTGRESQL_PORT
+              name: learn-auth-secret
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              key: POSTGRESQL_USER
+              name: learn-auth-secret
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: POSTGRESQL_PASSWORD
+              name: learn-auth-secret
+        - name: POSTGRES_DATABASE_NAME
+          valueFrom:
+            secretKeyRef:
+              key: POSTGRESQL_DATABASE_NAME
+              name: learn-auth-secret
+        image: registry.supertokens.io/supertokens/supertokens-postgresql:latest
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          httpGet:
+            path: /hello
+            port: 3567
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        name: supertokens-core
+        ports:
+        - containerPort: 3567
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /hello
+            port: 3567
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: authn-service-hpa
+  namespace: learn-auth
+spec:
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 120
+  maxReplicas: 3
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 65
+        type: Utilization
+    type: Resource
+  minReplicas: 1
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: authn-service
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: note-service-hpa
+  namespace: learn-auth
+spec:
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 120
+  maxReplicas: 3
+  metrics:
+  - resource:
+      name: cpu
+      target:
+        averageUtilization: 65
+        type: Utilization
+    type: Resource
+  minReplicas: 2
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: note-service
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-authn-to-supertokens
+  namespace: learn-auth
+spec:
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: authn-service
+    ports:
+    - port: 3567
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app: supertokens-core
+  policyTypes:
+  - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-note-to-cerbos
+  namespace: learn-auth
+spec:
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: note-service
+    ports:
+    - port: 3592
+      protocol: TCP
+    - port: 3593
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app: cerbos
+  policyTypes:
+  - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-traefik-to-authn
+  namespace: learn-auth
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: traefik
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app: authn-service
+  policyTypes:
+  - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-traefik-to-note
+  namespace: learn-auth
+spec:
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: traefik
+    ports:
+    - port: 8000
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app: note-service
+  policyTypes:
+  - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: learn-auth
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: authn-service
+  namespace: learn-auth
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`authn-service.trevorops.dev`)
+    services:
+    - name: authn-service
+      port: 8000
+  tls:
+    certResolver: cloudflare
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: note-service
+  namespace: learn-auth
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`note-service.trevorops.dev`) && Method(`OPTIONS`)
+    services:
+    - name: note-service
+      port: 8000
+  - kind: Rule
+    match: Host(`note-service.trevorops.dev`)
+    middlewares:
+    - name: authn-service-forward-auth
+    services:
+    - name: note-service
+      port: 8000
+  tls:
+    certResolver: cloudflare
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: authn-service-forward-auth
+  namespace: learn-auth
+spec:
+  forwardAuth:
+    address: http://authn-service.learn-auth.svc.cluster.local:8000/auth/verify-session
+    authResponseHeaders:
+    - X-Authenticated-User-Id
+    maxResponseBodySize: 1048576
+    trustForwardHeader: true

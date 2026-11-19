@@ -1,0 +1,33 @@
+=== FLUX STATUS ===
+NAMESPACE  	NAME                     	REVISION          	SUSPENDED	READY	MESSAGE                                           
+flux-system	gitrepository/flux-system	main@sha1:4e59c550	False    	True 	stored artifact for revision 'main@sha1:4e59c550'	
+
+NAMESPACE  	NAME                           	REVISION       	SUSPENDED	READY	MESSAGE                                     
+flux-system	helmrepository/external-secrets	sha256:c417874e	False    	True 	stored artifact: revision 'sha256:c417874e'	
+flux-system	helmrepository/traefik         	sha256:043c5c95	False    	True 	stored artifact: revision 'sha256:043c5c95'	
+
+NAMESPACE  	NAME                                  	REVISION	SUSPENDED	READY	MESSAGE                                               
+flux-system	helmchart/flux-system-external-secrets	0.10.7  	False    	True 	pulled 'external-secrets' chart with version '0.10.7'	
+flux-system	helmchart/flux-system-traefik         	42.4.1  	False    	True 	pulled 'traefik' chart with version '42.4.1'         	
+
+NAMESPACE  	NAME                        	REVISION	SUSPENDED	READY	MESSAGE                                                                                                                     
+flux-system	helmrelease/external-secrets	0.10.7  	False    	True 	Helm install succeeded for release external-secrets/external-secrets-external-secrets.v1 with chart external-secrets@0.10.7	
+flux-system	helmrelease/traefik         	42.4.1  	False    	True 	Helm install succeeded for release traefik/traefik-traefik.v1 with chart traefik@42.4.1                                    	
+
+NAMESPACE  	NAME                           	REVISION          	SUSPENDED	READY	MESSAGE                              
+flux-system	kustomization/flux-system      	main@sha1:4e59c550	False    	True 	Applied revision: main@sha1:4e59c550	
+flux-system	kustomization/infra-configs    	main@sha1:4e59c550	False    	True 	Applied revision: main@sha1:4e59c550	
+flux-system	kustomization/infra-controllers	main@sha1:4e59c550	False    	True 	Applied revision: main@sha1:4e59c550	
+flux-system	kustomization/infra-sources    	main@sha1:4e59c550	False    	True 	Applied revision: main@sha1:4e59c550	
+flux-system	kustomization/learn-auth-app   	main@sha1:4e59c550	False    	True 	Applied revision: main@sha1:4e59c550	
+
+=== EXTERNAL SECRETS ===
+NAME                STORE                 REFRESH INTERVAL   STATUS         READY
+ghcr-secret         aws-parameter-store   1h                 SecretSynced   True
+learn-auth-secret   aws-parameter-store   1h                 SecretSynced   True
+=== DEPLOYED IMAGE TAGS ===
+authn-service-66c67f4749-w9zr7	ghcr.io/stetrevor/learn-auth/authn-service:latest 
+cerbos-64bc54c898-d7cmp	ghcr.io/cerbos/cerbos:latest 
+note-service-c58d54568-b7jwf	ghcr.io/stetrevor/learn-auth/note-service:latest 
+note-service-c58d54568-jgnbn	ghcr.io/stetrevor/learn-auth/note-service:latest 
+supertokens-core-7bfb9c4686-9gmbk	registry.supertokens.io/supertokens/supertokens-postgresql:latest 

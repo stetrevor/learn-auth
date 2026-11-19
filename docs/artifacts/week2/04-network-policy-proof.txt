@@ -1,0 +1,82 @@
+=== NETWORK POLICIES ===
+Name:         allow-authn-to-supertokens
+Namespace:    learn-auth
+Created on:   2026-11-19 10:28:21 +0800 CST
+Labels:       kustomize.toolkit.fluxcd.io/name=learn-auth-app
+              kustomize.toolkit.fluxcd.io/namespace=flux-system
+Annotations:  <none>
+Spec:
+  PodSelector:     app=supertokens-core
+  Allowing ingress traffic:
+    To Port: 3567/TCP
+    From:
+      PodSelector: app=authn-service
+  Not affecting egress traffic
+  Policy Types: Ingress
+
+
+Name:         allow-note-to-cerbos
+Namespace:    learn-auth
+Created on:   2026-11-19 10:28:21 +0800 CST
+Labels:       kustomize.toolkit.fluxcd.io/name=learn-auth-app
+              kustomize.toolkit.fluxcd.io/namespace=flux-system
+Annotations:  <none>
+Spec:
+  PodSelector:     app=cerbos
+  Allowing ingress traffic:
+    To Port: 3592/TCP
+    To Port: 3593/TCP
+    From:
+      PodSelector: app=note-service
+  Not affecting egress traffic
+  Policy Types: Ingress
+
+
+Name:         allow-traefik-to-authn
+Namespace:    learn-auth
+Created on:   2026-11-19 10:28:21 +0800 CST
+Labels:       kustomize.toolkit.fluxcd.io/name=learn-auth-app
+              kustomize.toolkit.fluxcd.io/namespace=flux-system
+Annotations:  <none>
+Spec:
+  PodSelector:     app=authn-service
+  Allowing ingress traffic:
+    To Port: 8000/TCP
+    From:
+      NamespaceSelector: kubernetes.io/metadata.name=traefik
+  Not affecting egress traffic
+  Policy Types: Ingress
+
+
+Name:         allow-traefik-to-note
+Namespace:    learn-auth
+Created on:   2026-11-19 10:28:21 +0800 CST
+Labels:       kustomize.toolkit.fluxcd.io/name=learn-auth-app
+              kustomize.toolkit.fluxcd.io/namespace=flux-system
+Annotations:  <none>
+Spec:
+  PodSelector:     app=note-service
+  Allowing ingress traffic:
+    To Port: 8000/TCP
+    From:
+      NamespaceSelector: kubernetes.io/metadata.name=traefik
+  Not affecting egress traffic
+  Policy Types: Ingress
+
+
+Name:         default-deny-ingress
+Namespace:    learn-auth
+Created on:   2026-11-19 10:28:21 +0800 CST
+Labels:       kustomize.toolkit.fluxcd.io/name=learn-auth-app
+              kustomize.toolkit.fluxcd.io/namespace=flux-system
+Annotations:  <none>
+Spec:
+  PodSelector:     <none> (Allowing the specific traffic to all pods in this namespace)
+  Allowing ingress traffic:
+    <none> (Selected pods are isolated for ingress connectivity)
+  Not affecting egress traffic
+  Policy Types: Ingress
+=== ISOLATION PROBE (EXPECT TIMEOUT/DENIED) ===
+wget: can't connect to remote host (10.43.182.227): Connection refused
+pod "netpol-probe" deleted
+Blocked as expected by default-deny NetworkPolicy
