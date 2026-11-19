@@ -92,7 +92,7 @@ jobs:
               with:
                   images: ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}/${{ matrix.service }}
                   tags: |
-                      type=sha,prefix=
+                      type=sha,prefix=main-{{date 'YYYYMMDDHHmmss'}}-
                       type=raw,value=latest,enable={{is_default_branch}}
 
             - name: Build local image for Trivy scan
