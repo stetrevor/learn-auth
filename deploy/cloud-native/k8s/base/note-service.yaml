@@ -54,27 +54,27 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: learn-auth-secret
-                  key: POSTGRES_HOST
+                  key: POSTGRESQL_HOST
             - name: POSTGRES_PORT
               valueFrom:
                 secretKeyRef:
                   name: learn-auth-secret
-                  key: POSTGRES_PORT
+                  key: POSTGRESQL_PORT
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
                   name: learn-auth-secret
-                  key: POSTGRES_USER
+                  key: POSTGRESQL_USER
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: learn-auth-secret
-                  key: POSTGRES_PASSWORD
+                  key: POSTGRESQL_PASSWORD
             - name: POSTGRES_DATABASE_NAME_NOTE_SERVICE
               valueFrom:
                 secretKeyRef:
                   name: learn-auth-secret
-                  key: POSTGRES_DATABASE_NAME_NOTE_SERVICE
+                  key: POSTGRESQL_DATABASE_NAME_NOTE_SERVICE
           readinessProbe:
             httpGet:
               path: /openapi.json
