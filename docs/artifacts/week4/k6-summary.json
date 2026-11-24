@@ -1,0 +1,160 @@
+{
+    "metrics": {
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 883.2572849999999,
+            "avg": 402.66043609503834,
+            "min": 231.088606,
+            "med": 249.763769,
+            "max": 6865.421817,
+            "p(90)": 767.775966
+        },
+        "http_req_failed": {
+            "passes": 292,
+            "fails": 1431,
+            "thresholds": {
+                "rate<0.01": true
+            },
+            "value": 0.1694718514219385
+        },
+        "http_req_blocked": {
+            "p(95)": 0.0006289999999999987,
+            "avg": 274.74436998258847,
+            "min": 0,
+            "med": 0.000254,
+            "max": 49989.438688,
+            "p(90)": 0.0004025999999999999
+        },
+        "http_req_duration": {
+            "avg": 5982.016761152639,
+            "min": 0,
+            "med": 258.930174,
+            "max": 60098.448749,
+            "p(90)": 13348.464222799994,
+            "p(95)": 60000.5005945,
+            "thresholds": {
+                "p(95)<1000": true
+            }
+        },
+        "vus": {
+            "value": 6,
+            "min": 0,
+            "max": 100
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "max": 49987.40475,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 274.53053116715034
+        },
+        "data_sent": {
+            "count": 331155,
+            "rate": 1096.9760100211192
+        },
+        "http_reqs": {
+            "count": 1723,
+            "rate": 5.7075679523678895
+        },
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 1.5056415999999981,
+            "avg": 0.18290117469529887,
+            "min": 0,
+            "med": 0,
+            "max": 37.768104
+        },
+        "http_req_receiving": {
+            "med": 0.065067,
+            "max": 4099.133068,
+            "p(90)": 83.39558959999992,
+            "p(95)": 548.1935949,
+            "avg": 96.4755863081834,
+            "min": 0
+        },
+        "http_req_sending": {
+            "avg": 0.09868999767846787,
+            "min": 0,
+            "med": 0.084354,
+            "max": 2.676731,
+            "p(90)": 0.15675479999999997,
+            "p(95)": 0.19082429999999986
+        },
+        "http_req_waiting": {
+            "med": 252.726779,
+            "max": 60098.251886,
+            "p(90)": 12975.378549599938,
+            "p(95)": 60000.4521501,
+            "avg": 5885.442484846775,
+            "min": 0
+        },
+        "checks": {
+            "passes": 1431,
+            "fails": 292,
+            "value": 0.8305281485780616
+        },
+        "data_received": {
+            "count": 929842,
+            "rate": 3080.1720255169257
+        },
+        "iterations": {
+            "count": 1721,
+            "rate": 5.700942800943203
+        },
+        "vus_max": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+        },
+        "iteration_duration": {
+            "max": 60201.845658,
+            "p(90)": 60101.004335,
+            "p(95)": 60102.436791,
+            "avg": 8036.475638945379,
+            "min": 331.862985,
+            "med": 372.226938
+        }
+    },
+    "setup_data": {
+        "noteId": 7,
+        "accessToken": "<REDACTED>"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "setup": {
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                "groups": {},
+                "checks": {
+                    "setup demo login 200": {
+                        "name": "setup demo login 200",
+                        "path": "::setup::setup demo login 200",
+                        "id": "ec83ecd27b8db21108d47d19f4247b65",
+                        "passes": 1,
+                        "fails": 0
+                    },
+                    "setup list notes 200": {
+                        "name": "setup list notes 200",
+                        "path": "::setup::setup list notes 200",
+                        "id": "239bef69bf0e398e78e74d24eeba3a42",
+                        "passes": 1,
+                        "fails": 0
+                    }
+                }
+            }
+        },
+        "checks": {
+            "get note 200": {
+                "passes": 1429,
+                "fails": 292,
+                "name": "get note 200",
+                "path": "::get note 200",
+                "id": "692560366814a747678e7e2cc25a013a"
+            }
+        }
+    }
+}
