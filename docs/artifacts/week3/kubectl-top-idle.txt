@@ -1,0 +1,6 @@
+NAME                                CPU(cores)   MEMORY(bytes)   
+authn-service-54469bf88b-jlpmr      2m           80Mi            
+cerbos-64bc54c898-8f6lf             1m           31Mi            
+note-service-6b7f54ddd-48zzj        2m           89Mi            
+note-service-6b7f54ddd-ns5t5        2m           88Mi            
+supertokens-core-7bfb9c4686-b4rth   3m           161Mi           
