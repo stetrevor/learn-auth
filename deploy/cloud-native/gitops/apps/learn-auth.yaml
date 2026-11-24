@@ -50,6 +50,8 @@ metadata:
   namespace: flux-system
 spec:
   interval: 5m
+  timeout: 3m
+  wait: true
   dependsOn:
     - name: infra-configs
   path: ./deploy/cloud-native/k8s/overlays/prod
