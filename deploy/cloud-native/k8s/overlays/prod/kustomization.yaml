@@ -6,7 +6,7 @@ resources:
 images:
   - name: authn-service
     newName: ghcr.io/stetrevor/learn-auth/authn-service
-    newTag: main-20261124090210-1f9f266 # {"$imagepolicy": "flux-system:authn-service:tag"}
+    newTag: main-20261124090256-a22f10e # {"$imagepolicy": "flux-system:authn-service:tag"}
   - name: note-service
     newName: ghcr.io/stetrevor/learn-auth/note-service
     newTag: main-20261124090256-a22f10e # {"$imagepolicy": "flux-system:note-service:tag"}
