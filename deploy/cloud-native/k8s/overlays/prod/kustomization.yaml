@@ -48,8 +48,7 @@ patches:
         value: Host(`authn-service.trevorops.dev`)
       - op: add
         path: /spec/tls
-        value:
-          certResolver: cloudflare
+        value: {}
   - target:
       group: traefik.io
       version: v1alpha1
@@ -68,8 +67,7 @@ patches:
         value: Host(`note-service.trevorops.dev`)
       - op: add
         path: /spec/tls
-        value:
-          certResolver: cloudflare
+        value: {}
   - target:
       kind: Deployment
       name: authn-service

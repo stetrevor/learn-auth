@@ -37,20 +37,7 @@ spec:
         http:
           tls:
             enabled: true
-            certResolver: cloudflare
-    env:
-      - name: CF_DNS_API_TOKEN
-        valueFrom:
-          secretKeyRef:
-            name: cloudflare-api-token
-            key: CF_DNS_API_TOKEN
-    additionalArguments:
-      - "--certificatesresolvers.cloudflare.acme.dnschallenge=true"
-      - "--certificatesresolvers.cloudflare.acme.dnschallenge.provider=cloudflare"
-      - "--certificatesresolvers.cloudflare.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53"
-      - "--certificatesresolvers.cloudflare.acme.email=trevor@trevorops.dev"
-      - "--certificatesresolvers.cloudflare.acme.storage=/data/acme.json"
-    persistence:
-      enabled: true
-      size: 1Gi
-      path: /data
+    tlsStore:
+      default:
+        defaultCertificate:
+          secretName: trevorops-wildcard-tls
