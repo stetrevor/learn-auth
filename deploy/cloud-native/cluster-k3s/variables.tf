@@ -16,12 +16,6 @@ variable "ssh_public_key_path" {
   description = "Local path to your SSH public key"
 }
 
-variable "cloudflare_api_token" {
-  type        = string
-  sensitive   = true
-  description = "Cloudflare API token with Zone:DNS:Edit permissions"
-}
-
 variable "domain_name" {
   type        = string
   default     = "trevorops.dev"
@@ -46,8 +40,14 @@ variable "github_repo" {
   description = "GitHub repository name"
 }
 
-variable "github_token" {
+variable "ssm_cloudflare_token_path" {
   type        = string
-  sensitive   = true
-  description = "GitHub PAT with repo write access for Flux bootstrap"
+  default     = "/learn-auth/prod/CF_DNS_API_TOKEN"
+  description = "AWS SSM Parameter Store path for Cloudflare DNS API token"
+}
+
+variable "ssm_github_token_path" {
+  type        = string
+  default     = "/learn-auth/prod/GITHUB_TOKEN"
+  description = "AWS SSM Parameter Store path for GitHub PAT"
 }

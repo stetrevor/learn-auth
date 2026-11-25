@@ -1,5 +1,13 @@
 terraform {
-  required_version = ">= 1.6.0"
+  required_version = ">= 1.11.0"
+
+  backend "s3" {
+    bucket       = "trevorops-tfstate-564580819447-us-east-1"
+    key          = "learn-auth/cluster-k3s/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
 
   required_providers {
     aws = {
@@ -37,6 +45,16 @@ provider "aws" {
   }
 }
 
+data "aws_ssm_parameter" "cloudflare_token" {
+  name            = var.ssm_cloudflare_token_path
+  with_decryption = true
+}
+
+data "aws_ssm_parameter" "github_token" {
+  name            = var.ssm_github_token_path
+  with_decryption = true
+}
+
 provider "cloudflare" {
-  api_token = var.cloudflare_api_token
+  api_token = data.aws_ssm_parameter.cloudflare_token.value
 }
