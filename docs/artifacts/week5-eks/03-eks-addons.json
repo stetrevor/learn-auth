@@ -3,6 +3,7 @@
         "coredns",
         "eks-pod-identity-agent",
         "kube-proxy",
+        "metrics-server",
         "vpc-cni"
     ]
 }
