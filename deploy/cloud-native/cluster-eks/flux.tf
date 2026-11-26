@@ -1,5 +1,5 @@
 resource "flux_bootstrap_git" "this" {
-  path                 = "deploy/cloud-native/clusters-eks/manifests"
+  path                 = "deploy/cloud-native/cluster-eks/manifests"
   components_extra     = ["image-reflector-controller", "image-automation-controller"]
   delete_git_manifests = false
 
