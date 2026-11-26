@@ -20,7 +20,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m0s
-  path: ./deploy/cloud-native/clusters-eks/manifests
+  path: ./deploy/cloud-native/cluster-eks/manifests
   prune: true
   sourceRef:
     kind: GitRepository
