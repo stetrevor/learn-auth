@@ -34,6 +34,8 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
+  retryInterval: 1m
+  timeout: 15m
   dependsOn:
     - name: infra-controllers
   path: ./deploy/cloud-native/gitops/infrastructure/configs
@@ -58,7 +60,8 @@ spec:
         spec:
           values:
             service:
-              type: LoadBalancer
+              spec:
+                type: LoadBalancer
               annotations:
                 service.beta.kubernetes.io/aws-load-balancer-type: "external"
                 service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: "ip"
