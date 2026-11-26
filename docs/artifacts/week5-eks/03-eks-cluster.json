@@ -1,0 +1,132 @@
+{
+    "cluster": {
+        "name": "learn-auth-eks",
+        "arn": "arn:aws:eks:us-east-1:564580819447:cluster/learn-auth-eks",
+        "createdAt": "2026-11-26T10:59:11.398000+08:00",
+        "version": "1.33",
+        "endpoint": "https://75D0241BE3D59BBABF40850606F59C09.gr7.us-east-1.eks.amazonaws.com",
+        "roleArn": "arn:aws:iam::564580819447:role/learn-auth-eks-cluster-52e96df90c21b4e2d286b42415",
+        "resourcesVpcConfig": {
+            "subnetIds": [
+                "subnet-0ef013195149f82bf",
+                "subnet-0f77531a9bed086f6"
+            ],
+            "securityGroupIds": [
+                "sg-01547b4310a3aa158"
+            ],
+            "clusterSecurityGroupId": "sg-0c3b80f77812da7d3",
+            "vpcId": "vpc-0a38ed07a9d0e979c",
+            "endpointPublicAccess": true,
+            "endpointPrivateAccess": true,
+            "publicAccessCidrs": [
+                "0.0.0.0/0"
+            ],
+            "controlPlaneEgressMode": "AWS_MANAGED"
+        },
+        "kubernetesNetworkConfig": {
+            "serviceIpv4Cidr": "172.20.0.0/16",
+            "ipFamily": "ipv4",
+            "elasticLoadBalancing": {
+                "enabled": false
+            }
+        },
+        "logging": {
+            "clusterLogging": [
+                {
+                    "types": [
+                        "api",
+                        "audit",
+                        "authenticator"
+                    ],
+                    "enabled": true
+                },
+                {
+                    "types": [
+                        "controllerManager",
+                        "scheduler"
+                    ],
+                    "enabled": false
+                }
+            ]
+        },
+        "identity": {
+            "oidc": {
+                "issuer": "https://oidc.eks.us-east-1.amazonaws.com/id/75D0241BE3D59BBABF40850606F59C09"
+            }
+        },
+        "status": "ACTIVE",
+        "certificateAuthority": {
+            "data": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNVENDQWhtZ0F3SUJBZ0lRTXRwQW5oWmNLN2MyYlZWQU42SDc3REFOQmdrcWhraUc5dzBCQVFzRkFEQW4KTVJBd0RnWURWUVFLRXdkQlYxTWdSVXRUTVJNd0VRWURWUVFERXdwcmRXSmxjbTVsZEdWek1CNFhEVEkyTVRFeQpOakF5TlRrek1Wb1hEVE14TVRFeU5UQXlOVGt6TVZvd0p6RVFNQTRHQTFVRUNoTUhRVmRUSUVWTFV6RVRNQkVHCkExVUVBeE1LYTNWaVpYSnVaWFJsY3pDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUIKQUxXMng1MmtzSXVuMlJxYjJDZkZ6WC9BR29oWWErK2UvTVBzTG82YTFzY0VHYW9NdWkwUW9kbGdMNFFHYUk2aApRUHhrUi9LaTlLcG9VOHZ0TmhkenM3UkJQSVFCWm92dU1UcGxITHRQNXVVQnpUcHlYM0w1em9jbjJKMDMzeFYzCkhSVWpsZm9sblduMXFyRThHZXo4Y2JyVWVrbXZ1L25IRjB5MUtBQ21ZNENzUHJxa2pNZnlNR1d4b01uWWdjU0IKU2RVeUZsZXNRNW9MZ0paa3pZUTIxamVaYis3Y1hYVm5keThlYjV1VzNrT1RuMHdWdHBtbXVzYkZLbmM1ZzBMWApjZTJaUlZPODdUK0xrK3U1cGZaRnJucEZERWFNRnhub1BDZTk2U09oMUVNaTljY245UkdKdzNVYUJVQWprejlRCmdHNXBjRTkvUHZQYWV2SXp5b2dlK25rQ0F3RUFBYU5aTUZjd0RnWURWUjBQQVFIL0JBUURBZ0trTUE4R0ExVWQKRXdFQi93UUZNQU1CQWY4d0hRWURWUjBPQkJZRUZCNGs5Y3BMRGY4QnFFQ2FjSzdMeEZYeERNblFNQlVHQTFVZApFUVFPTUF5Q0NtdDFZbVZ5Ym1WMFpYTXdEUVlKS29aSWh2Y05BUUVMQlFBRGdnRUJBQ0RWVDNjc3d1UE9SMU1oCnlnc0kzSzZSSFZpWHRKT2N2c3B3N1ZIZ3hRa0RmQXVURkNwaWNyUzhwQUtkdUl2VjVVTFBObEFZZ0RDeWRPaXAKSTB4dDM3a3JUMVRNdXM2eDhSZGJTaXFhWDlkWXhOLzVxYWlkakhGUUUvQ2JXU1VqSkNYUVBLVjFLbnlxR2hyZgpRV0lVUDZscnVIWndYN29PM3QwaGZFS2NwRzBhdmxVcE8rUGplRHkrMDgyZTdDU0E2MWNMYTMwSExBakxMQ3ZxCjBCVkhFeHJUZHJUYnNEZS9HRnAwUWFuVjFubFFmeHUvMXhIQ0k3bklTU0x0RHNlUkd1VFBuM1RsQ015L3J3QnAKc1dJV0w1Vml0Rlp3L3VRNG4vNnp4WFg0YWhXdVAxMjhKK3hkVGRSSTlvN1N0WW9Gb1BSZXFXMjRnN0RNN0RCZQpzZnM4WExJPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==",
+            "active": {
+                "id": "97217f38-159d-3484-8051-ffb9ca13361a",
+                "activatedBy": "EKS"
+            }
+        },
+        "platformVersion": "eks.53",
+        "tags": {
+            "Project": "learn-auth",
+            "ManagedBy": "terraform"
+        },
+        "encryptionConfig": [
+            {
+                "resources": [
+                    "secrets"
+                ],
+                "provider": {
+                    "keyArn": "arn:aws:kms:us-east-1:564580819447:key/2809fdce-7e70-4d3c-9d0c-0dd0b9717725"
+                }
+            }
+        ],
+        "accessConfig": {
+            "authenticationMode": "API_AND_CONFIG_MAP"
+        },
+        "upgradePolicy": {
+            "supportType": "EXTENDED"
+        },
+        "computeConfig": {
+            "enabled": false,
+            "nodePools": []
+        },
+        "storageConfig": {
+            "blockStorage": {
+                "enabled": false
+            }
+        },
+        "deletionProtection": false,
+        "controlPlaneScalingConfig": {
+            "tier": "standard"
+        },
+        "kubeApiServerConfig": {
+            "eventTtl": "60m",
+            "serviceNodePortRange": {
+                "minPort": 30000,
+                "maxPort": 32767
+            }
+        },
+        "kubeSchedulerConfig": {
+            "nodeResourcesFit": {
+                "scoringStrategy": {
+                    "type": "LeastAllocated",
+                    "resources": [
+                        {
+                            "name": "cpu",
+                            "weight": 1
+                        },
+                        {
+                            "name": "memory",
+                            "weight": 1
+                        }
+                    ]
+                }
+            }
+        },
+        "kubeControllerManagerConfig": {
+            "podGcControllerConfig": {
+                "terminatedPodGcThreshold": 12500
+            },
+            "horizontalPodAutoscalerControllerConfig": {
+                "horizontalPodAutoscalerSyncPeriod": "15s"
+            }
+        }
+    }
+}

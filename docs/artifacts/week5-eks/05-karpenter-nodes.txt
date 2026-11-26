@@ -1,0 +1,14 @@
+NAME                            NODECLASS   NODES   READY   AGE    WEIGHT   CPU   MEMORY
+nodepool.karpenter.sh/default   default     2       True    120m            4     3773952Ki
+
+NAME                                     READY   AGE    ROLE
+ec2nodeclass.karpenter.k8s.aws/default   True    120m   learn-auth-eks-karpenter
+
+NAME                                   TYPE        CAPACITY    ZONE         NODE                         READY   AGE    IMAGEID                 ID                                      NODEPOOL   NODECLASS   DRIFTED
+nodeclaim.karpenter.sh/default-j5rfh   t4g.small   on-demand   us-east-1a   ip-10-0-1-217.ec2.internal   True    119m   ami-006b425479a5cef85   aws:///us-east-1a/i-0e4d6c92f074c2f6c   default    default     
+nodeclaim.karpenter.sh/default-qrw9m   t4g.small   on-demand   us-east-1a   ip-10-0-1-89.ec2.internal    True    33m    ami-006b425479a5cef85   aws:///us-east-1a/i-0a0fbdb36264b2d17   default    default     
+
+NAME                              STATUS   ROLES    AGE    VERSION                INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                        KERNEL-VERSION                      CONTAINER-RUNTIME
+node/ip-10-0-1-217.ec2.internal   Ready    <none>   119m   v1.33.13-eks-9adbfea   10.0.1.217    <none>        Amazon Linux 2023.12.20261118   6.12.115-140.210.amzn2023.aarch64   containerd://2.3.7+unknown
+node/ip-10-0-1-89.ec2.internal    Ready    <none>   33m    v1.33.13-eks-9adbfea   10.0.1.89     <none>        Amazon Linux 2023.12.20261118   6.12.115-140.210.amzn2023.aarch64   containerd://2.3.7+unknown
+node/ip-10-0-2-206.ec2.internal   Ready    <none>   137m   v1.33.13-eks-9adbfea   10.0.2.206    <none>        Amazon Linux 2023.12.20261118   6.12.115-140.210.amzn2023.aarch64   containerd://2.3.7+unknown

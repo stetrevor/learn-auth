@@ -1,0 +1,25 @@
+{
+    "associations": [
+        {
+            "clusterName": "learn-auth-eks",
+            "namespace": "external-secrets",
+            "serviceAccount": "external-secrets",
+            "associationArn": "arn:aws:eks:us-east-1:564580819447:podidentityassociation/learn-auth-eks/a-o7qhvnqanfosn5oz0",
+            "associationId": "a-o7qhvnqanfosn5oz0"
+        },
+        {
+            "clusterName": "learn-auth-eks",
+            "namespace": "kube-system",
+            "serviceAccount": "aws-load-balancer-controller",
+            "associationArn": "arn:aws:eks:us-east-1:564580819447:podidentityassociation/learn-auth-eks/a-sibyuup3cnu4velge",
+            "associationId": "a-sibyuup3cnu4velge"
+        },
+        {
+            "clusterName": "learn-auth-eks",
+            "namespace": "kube-system",
+            "serviceAccount": "karpenter",
+            "associationArn": "arn:aws:eks:us-east-1:564580819447:podidentityassociation/learn-auth-eks/a-ysvp2bffbzgt69o8w",
+            "associationId": "a-ysvp2bffbzgt69o8w"
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+NAMESPACE  	NAME                     	REVISION          	SUSPENDED	READY	MESSAGE                                           
+flux-system	gitrepository/flux-system	main@sha1:285245a1	False    	True 	stored artifact for revision 'main@sha1:285245a1'	
+
+NAMESPACE  	NAME                           	REVISION       	SUSPENDED	READY	MESSAGE                                     
+flux-system	helmrepository/external-secrets	sha256:c417874e	False    	True 	stored artifact: revision 'sha256:c417874e'	
+flux-system	helmrepository/grafana         	sha256:a4f8871a	False    	True 	stored artifact: revision 'sha256:a4f8871a'	
+flux-system	helmrepository/jetstack        	sha256:331d6e2c	False    	True 	stored artifact: revision 'sha256:331d6e2c'	
+flux-system	helmrepository/traefik         	sha256:87f98b51	False    	True 	stored artifact: revision 'sha256:87f98b51'	
+
+NAMESPACE  	NAME                                  	REVISION	SUSPENDED	READY	MESSAGE                                               
+flux-system	helmchart/flux-system-cert-manager    	v1.17.4 	False    	True 	pulled 'cert-manager' chart with version 'v1.17.4'   	
+flux-system	helmchart/flux-system-external-secrets	0.10.7  	False    	True 	pulled 'external-secrets' chart with version '0.10.7'	
+flux-system	helmchart/flux-system-traefik         	43.0.0  	False    	True 	pulled 'traefik' chart with version '43.0.0'         	
+flux-system	helmchart/monitoring-grafana-cloud    	4.6.2   	False    	True 	pulled 'k8s-monitoring' chart with version '4.6.2'   	
+
+NAMESPACE  	NAME                        	REVISION	SUSPENDED	READY	MESSAGE                                                                                                                     
+flux-system	helmrelease/cert-manager    	v1.17.4 	False    	True 	Helm install succeeded for release cert-manager/cert-manager-cert-manager.v1 with chart cert-manager@v1.17.4               	
+flux-system	helmrelease/external-secrets	0.10.7  	False    	True 	Helm upgrade succeeded for release external-secrets/external-secrets-external-secrets.v2 with chart external-secrets@0.10.7	
+flux-system	helmrelease/traefik         	43.0.0  	False    	True 	Helm install succeeded for release traefik/traefik-traefik.v1 with chart traefik@43.0.0                                    	
+monitoring 	helmrelease/grafana-cloud   	4.6.2   	False    	True 	Helm install succeeded for release monitoring/grafana-cloud.v1 with chart k8s-monitoring@4.6.2                             	
+
+NAMESPACE  	NAME                           	REVISION          	SUSPENDED	READY	MESSAGE                              
+flux-system	kustomization/eks-addons       	main@sha1:285245a1	False    	True 	Applied revision: main@sha1:285245a1	
+flux-system	kustomization/flux-system      	main@sha1:285245a1	False    	True 	Applied revision: main@sha1:285245a1	
+flux-system	kustomization/infra-configs    	main@sha1:285245a1	False    	True 	Applied revision: main@sha1:285245a1	
+flux-system	kustomization/infra-controllers	main@sha1:285245a1	False    	True 	Applied revision: main@sha1:285245a1	
+flux-system	kustomization/infra-sources    	main@sha1:285245a1	False    	True 	Applied revision: main@sha1:285245a1	
+flux-system	kustomization/learn-auth-app   	main@sha1:285245a1	False    	True 	Applied revision: main@sha1:285245a1	
+
