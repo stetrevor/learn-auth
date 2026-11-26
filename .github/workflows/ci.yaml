@@ -1,129 +1,161 @@
 name: CI — Validate, Scan & Build
 
 on:
-    push:
-        branches: [main]
-    pull_request:
-        branches: [main]
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
-    contents: read
-    packages: write
-    security-events: write
+  contents: read
+  packages: write
+  security-events: write
 
 env:
-    REGISTRY: ghcr.io
-    IMAGE_PREFIX: ${{ github.repository }}
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: ${{ github.repository }}
 
 jobs:
-    validate-k8s-and-policies:
-        name: Validate Kustomize & Cerbos
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v4
+  validate-policies:
+    name: Validate Cerbos Policies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cerbos/cerbos-setup-action@v1
+      - run: cerbos compile policies/cerbos --tests=policies/cerbos
 
-            - name: Set up Kustomize & Kubeconform
-              run: |
-                  curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash
-                  sudo mv kustomize /usr/local/bin/
-                  curl -L https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
-                  sudo mv kubeconform /usr/local/bin/
+  build-and-scan:
+    name: Build & Scan (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    needs: validate-policies
+    outputs:
+      authn-service-tag: ${{ steps.tag.outputs.authn-service }}
+      note-service-tag: ${{ steps.tag.outputs.note-service }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: authn-service
+            context: apps/authn-service
+            build_args: |
+              LEARN_AUTH_CLIENT_ORIGIN=http://localhost
+              SUPERTOKENS_APP_NAME=learn-auth
+              SUPERTOKENS_AUTHN_SERVICE_ORIGIN=http://localhost
+              SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN=http://localhost
+              SUPERTOKENS_CONNECTION_URI=http://localhost:3567
+              SUPERTOKENS_API_KEY=dummy
+              COOKIE_DOMAIN=localhost
+              COOKIE_SECURE=false
+          - service: note-service
+            context: apps/note-service
+            build_args: |
+              COOKIE_DOMAIN=localhost
+              COOKIE_SECURE=false
+              LEARN_AUTH_CLIENT_ORIGIN=http://localhost
+              POSTGRES_HOST=localhost
+              POSTGRES_PORT=5432
+              POSTGRES_USER=postgres
+              POSTGRES_PASSWORD=postgres
+              POSTGRES_DATABASE_NAME_NOTE_SERVICE=notes
+    steps:
+      - uses: actions/checkout@v4
 
-            - name: Render and Validate Kustomize Overlays
-              run: |
-                  for overlay in dev prod; do
-                    echo "Validating overlay: $overlay"
-                    kustomize build deploy/cloud-native/k8s/overlays/$overlay | \
-                      kubeconform -strict -ignore-missing-schemas -summary
-                  done
+      - name: Set up QEMU & Docker Buildx
+        uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
 
-            - name: Validate Cerbos Policies
-              uses: cerbos/cerbos-setup-action@v1
-            - run: cerbos compile policies/cerbos --tests=policies/cerbos
+      - name: Log in to GitHub Container Registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-    build-and-scan:
-        name: Build & Scan (${{ matrix.service }})
-        runs-on: ubuntu-latest
-        needs: validate-k8s-and-policies
-        strategy:
-            fail-fast: false
-            matrix:
-                include:
-                    - service: authn-service
-                      context: apps/authn-service
-                      build_args: |
-                          LEARN_AUTH_CLIENT_ORIGIN=http://localhost
-                          SUPERTOKENS_APP_NAME=learn-auth
-                          SUPERTOKENS_AUTHN_SERVICE_ORIGIN=http://localhost
-                          SUPERTOKENS_LEARN_AUTH_CLIENT_ORIGIN=http://localhost
-                          SUPERTOKENS_CONNECTION_URI=http://localhost:3567
-                          SUPERTOKENS_API_KEY=dummy
-                          COOKIE_DOMAIN=localhost
-                          COOKIE_SECURE=false
-                    - service: note-service
-                      context: apps/note-service
-                      build_args: |
-                          COOKIE_DOMAIN=localhost
-                          COOKIE_SECURE=false
-                          LEARN_AUTH_CLIENT_ORIGIN=http://localhost
-                          POSTGRES_HOST=localhost
-                          POSTGRES_PORT=5432
-                          POSTGRES_USER=postgres
-                          POSTGRES_PASSWORD=postgres
-                          POSTGRES_DATABASE_NAME_NOTE_SERVICE=notes
-        steps:
-            - uses: actions/checkout@v4
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}/${{ matrix.service }}
+          tags: |
+            type=sha,prefix=main-{{date 'YYYYMMDDHHmmss'}}-
+            type=raw,value=latest,enable={{is_default_branch}}
 
-            - name: Set up QEMU & Docker Buildx
-              uses: docker/setup-qemu-action@v3
-            - uses: docker/setup-buildx-action@v3
+      - name: Record immutable service tag
+        id: tag
+        run: |
+          TAG=$(echo "${{ steps.meta.outputs.tags }}" | grep -oE 'main-[0-9]+-[a-f0-9]+' | head -n1)
+          echo "${{ matrix.service }}=$TAG" >> "$GITHUB_OUTPUT"
 
-            - name: Log in to GitHub Container Registry
-              if: github.event_name != 'pull_request'
-              uses: docker/login-action@v3
-              with:
-                  registry: ${{ env.REGISTRY }}
-                  username: ${{ github.actor }}
-                  password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build local image for Trivy scan
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          load: true
+          tags: ${{ matrix.service }}:ci
+          build-args: ${{ matrix.build_args }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
-            - name: Extract Docker metadata
-              id: meta
-              uses: docker/metadata-action@v5
-              with:
-                  images: ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}/${{ matrix.service }}
-                  tags: |
-                      type=sha,prefix=main-{{date 'YYYYMMDDHHmmss'}}-
-                      type=raw,value=latest,enable={{is_default_branch}}
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ matrix.service }}:ci
+          scanners: vuln
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
 
-            - name: Build local image for Trivy scan
-              uses: docker/build-push-action@v6
-              with:
-                  context: ${{ matrix.context }}
-                  load: true
-                  tags: ${{ matrix.service }}:ci
-                  build-args: ${{ matrix.build_args }}
-                  cache-from: type=gha
-                  cache-to: type=gha,mode=max
+      - name: Build and push multi-arch image
+        if: github.event_name != 'pull_request'
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: ${{ matrix.build_args }}
+          cache-from: type=gha
 
-            - name: Run Trivy vulnerability scanner
-              uses: aquasecurity/trivy-action@master
-              with:
-                  image-ref: ${{ matrix.service }}:ci
-                  scanners: vuln
-                  format: table
-                  exit-code: "1"
-                  ignore-unfixed: true
-                  vuln-type: os,library
-                  severity: CRITICAL,HIGH
+  update-gitops:
+    name: Update GitOps Manifests
+    runs-on: ubuntu-latest
+    needs: build-and-scan
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    env:
+      AUTHN_TAG: ${{ needs.build-and-scan.outputs.authn-service-tag }}
+      NOTE_TAG: ${{ needs.build-and-scan.outputs.note-service-tag }}
+    steps:
+      - name: Checkout learn-auth (for Cerbos policies)
+        uses: actions/checkout@v4
+        with:
+          path: app
 
-            - name: Build and push multi-arch image
-              if: github.event_name != 'pull_request'
-              uses: docker/build-push-action@v6
-              with:
-                  context: ${{ matrix.context }}
-                  platforms: linux/amd64,linux/arm64
-                  push: true
-                  tags: ${{ steps.meta.outputs.tags }}
-                  labels: ${{ steps.meta.outputs.labels }}
-                  build-args: ${{ matrix.build_args }}
-                  cache-from: type=gha
+      - name: Checkout trevorops-gitops
+        uses: actions/checkout@v4
+        with:
+          repository: stetrevor/trevorops-gitops
+          token: ${{ secrets.GITOPS_TOKEN }}
+          path: gitops
+
+      - name: Update image tags and sync Cerbos policies
+        working-directory: gitops
+        run: |
+          for overlay in cluster-k3s/k8s/overlays/k3s clusters-eks/k8s/overlays/eks; do
+            yq -i '(.images[] | select(.name == "ghcr.io/stetrevor/learn-auth/authn-service")).newTag = env(AUTHN_TAG)' "$overlay/kustomization.yaml"
+            yq -i '(.images[] | select(.name == "ghcr.io/stetrevor/learn-auth/note-service")).newTag = env(NOTE_TAG)' "$overlay/kustomization.yaml"
+          done
+
+          mkdir -p policies/cerbos
+          rsync -a --delete ../app/policies/cerbos/ policies/cerbos/
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          if ! git diff --cached --quiet; then
+            git commit -m "deploy: update images (${AUTHN_TAG}, ${NOTE_TAG})"
+            git push
+          fi
