@@ -1,0 +1,146 @@
+module.karpenter.data.aws_caller_identity.current[0]: Reading...
+module.karpenter.data.aws_service_principal.ec2[0]: Reading...
+module.karpenter.data.aws_region.current[0]: Reading...
+module.eks.data.aws_caller_identity.current[0]: Reading...
+module.eks.module.kms.data.aws_caller_identity.current[0]: Reading...
+module.eks.aws_cloudwatch_log_group.this[0]: Refreshing state... [id=/aws/eks/learn-auth-eks/cluster]
+data.aws_availability_zones.available: Reading...
+aws_iam_policy.alb_controller: Refreshing state... [id=arn:aws:iam::564580819447:policy/learn-auth-eks-alb-controller]
+data.aws_ssm_parameter.cloudflare_token: Reading...
+aws_iam_role.eso: Refreshing state... [id=learn-auth-eks-external-secrets]
+module.karpenter.data.aws_service_principal.ec2[0]: Read complete after 0s [id=ec2.us-east-1.amazonaws.com]
+module.karpenter.data.aws_region.current[0]: Read complete after 0s [id=us-east-1]
+module.eks.module.kms.data.aws_partition.current[0]: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-0a38ed07a9d0e979c]
+module.eks.module.kms.data.aws_partition.current[0]: Read complete after 0s [id=aws]
+data.aws_ssm_parameter.github_token: Reading...
+module.eks.data.aws_caller_identity.current[0]: Read complete after 0s [id=564580819447]
+module.karpenter.data.aws_partition.current[0]: Reading...
+module.karpenter.data.aws_partition.current[0]: Read complete after 0s [id=aws]
+module.eks.module.eks_managed_node_group["system"].data.aws_iam_policy_document.assume_role_policy[0]: Reading...
+module.eks.module.eks_managed_node_group["system"].data.aws_iam_policy_document.assume_role_policy[0]: Read complete after 0s [id=2560088296]
+module.eks.data.aws_iam_policy_document.assume_role_policy[0]: Reading...
+module.eks.data.aws_iam_policy_document.assume_role_policy[0]: Read complete after 0s [id=2830595799]
+module.eks.data.aws_partition.current[0]: Reading...
+module.eks.data.aws_partition.current[0]: Read complete after 0s [id=aws]
+aws_iam_role.alb_controller: Refreshing state... [id=learn-auth-eks-alb-controller]
+module.eks.module.kms.data.aws_caller_identity.current[0]: Read complete after 0s [id=564580819447]
+module.eks.data.aws_iam_session_context.current[0]: Reading...
+module.eks.data.aws_iam_session_context.current[0]: Read complete after 0s [id=arn:aws:iam::564580819447:user/learn-auth]
+module.eks.module.eks_managed_node_group["system"].aws_iam_role.this[0]: Refreshing state... [id=system-eks-node-group-c80d548b53d9027664ad6c242c]
+module.karpenter.data.aws_caller_identity.current[0]: Read complete after 0s [id=564580819447]
+module.eks.aws_iam_role.this[0]: Refreshing state... [id=learn-auth-eks-cluster-52e96df90c21b4e2d286b42415]
+module.karpenter.data.aws_iam_policy_document.node_assume_role[0]: Reading...
+module.karpenter.data.aws_iam_policy_document.node_assume_role[0]: Read complete after 0s [id=2560088296]
+data.aws_availability_zones.available: Read complete after 2s [id=us-east-1]
+module.eks.module.eks_managed_node_group["system"].aws_iam_role_policy_attachment.this["AmazonEKSWorkerNodePolicy"]: Refreshing state... [id=system-eks-node-group-c80d548b53d9027664ad6c242c/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy]
+module.eks.module.eks_managed_node_group["system"].aws_iam_role_policy_attachment.this["AmazonEC2ContainerRegistryReadOnly"]: Refreshing state... [id=system-eks-node-group-c80d548b53d9027664ad6c242c/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly]
+module.eks.module.eks_managed_node_group["system"].aws_iam_role_policy_attachment.this["AmazonEKS_CNI_Policy"]: Refreshing state... [id=system-eks-node-group-c80d548b53d9027664ad6c242c/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+aws_iam_role_policy_attachment.alb_controller: Refreshing state... [id=learn-auth-eks-alb-controller/arn:aws:iam::564580819447:policy/learn-auth-eks-alb-controller]
+data.aws_ssm_parameter.cloudflare_token: Read complete after 3s [id=/learn-auth/prod/CF_DNS_API_TOKEN]
+data.cloudflare_zone.main: Reading...
+module.eks.aws_iam_role_policy_attachment.this["AmazonEKSClusterPolicy"]: Refreshing state... [id=learn-auth-eks-cluster-52e96df90c21b4e2d286b42415/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy]
+module.eks.module.kms.data.aws_iam_policy_document.this[0]: Reading...
+module.eks.module.kms.data.aws_iam_policy_document.this[0]: Read complete after 0s [id=1135525580]
+module.eks.module.kms.aws_kms_key.this[0]: Refreshing state... [id=2809fdce-7e70-4d3c-9d0c-0dd0b9717725]
+aws_iam_role_policy_attachment.eso_ssm: Refreshing state... [id=learn-auth-eks-external-secrets/arn:aws:iam::aws:policy/AmazonSSMReadOnlyAccess]
+data.aws_ssm_parameter.github_token: Read complete after 4s [id=/learn-auth/prod/GITHUB_TOKEN]
+data.cloudflare_zone.main: Read complete after 3s [id=339ee77f3952b31e2d9ea9ba654702ad]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-0a3a167c8a1326965]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0f0df9c0116ad304a]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-047046ae795b4dfbf]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-013b6dcc38b2b7022]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-08d8b8790c067435c]
+module.eks.aws_security_group.cluster[0]: Refreshing state... [id=sg-01547b4310a3aa158]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-0582703c4c89281ef]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0ef013195149f82bf]
+module.eks.aws_security_group.node[0]: Refreshing state... [id=sg-007290430e1be410d]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-0f77531a9bed086f6]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-04c3131d3ef13e5df]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-055392f861f54acec]
+module.vpc.aws_eip.nat[0]: Refreshing state... [id=eipalloc-037fca6e15ae88358]
+module.eks.module.kms.aws_kms_alias.this["cluster"]: Refreshing state... [id=alias/eks/learn-auth-eks]
+module.eks.aws_iam_policy.cluster_encryption[0]: Refreshing state... [id=arn:aws:iam::564580819447:policy/learn-auth-eks-cluster-ClusterEncryption25492117d9c53e77db41f8e7dc]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-0582703c4c89281ef1080289494]
+module.eks.aws_iam_role_policy_attachment.cluster_encryption[0]: Refreshing state... [id=learn-auth-eks-cluster-52e96df90c21b4e2d286b42415/arn:aws:iam::564580819447:policy/learn-auth-eks-cluster-ClusterEncryption25492117d9c53e77db41f8e7dc]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-027e8198c2e9ff51e]
+module.eks.aws_security_group_rule.node["ingress_cluster_10251_webhook"]: Refreshing state... [id=sgrule-258147373]
+module.eks.aws_security_group_rule.node["ingress_cluster_8443_webhook"]: Refreshing state... [id=sgrule-3119316197]
+module.eks.aws_security_group_rule.node["ingress_cluster_443"]: Refreshing state... [id=sgrule-1092019773]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-00abe9e79dc849750]
+module.eks.aws_security_group_rule.node["ingress_nodes_ephemeral"]: Refreshing state... [id=sgrule-1685974019]
+module.eks.aws_security_group_rule.node["ingress_cluster_kubelet"]: Refreshing state... [id=sgrule-992629846]
+module.eks.aws_security_group_rule.node["ingress_self_coredns_udp"]: Refreshing state... [id=sgrule-2221706882]
+module.eks.aws_security_group_rule.node["ingress_cluster_6443_webhook"]: Refreshing state... [id=sgrule-2863710404]
+module.eks.aws_security_group_rule.node["ingress_self_coredns_tcp"]: Refreshing state... [id=sgrule-540224877]
+module.eks.aws_security_group_rule.node["ingress_cluster_9443_webhook"]: Refreshing state... [id=sgrule-3712864046]
+module.eks.aws_security_group_rule.node["egress_all"]: Refreshing state... [id=sgrule-3487725968]
+module.eks.aws_security_group_rule.node["ingress_cluster_4443_webhook"]: Refreshing state... [id=sgrule-1676846930]
+module.eks.aws_security_group_rule.cluster["ingress_nodes_443"]: Refreshing state... [id=sgrule-4115465151]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-050c7b6248a791971]
+module.vpc.aws_nat_gateway.this[0]: Refreshing state... [id=nat-01d8c635037ee7ae1]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-049acfb4c0d5deeee]
+module.vpc.aws_route.private_nat_gateway[0]: Refreshing state... [id=r-rtb-013b6dcc38b2b70221080289494]
+module.eks.aws_eks_cluster.this[0]: Refreshing state... [id=learn-auth-eks]
+module.eks.data.tls_certificate.this[0]: Reading...
+module.eks.data.aws_eks_addon_version.this["coredns"]: Reading...
+module.eks.data.aws_eks_addon_version.this["kube-proxy"]: Reading...
+module.eks.data.aws_eks_addon_version.this["eks-pod-identity-agent"]: Reading...
+module.eks.data.aws_eks_addon_version.this["vpc-cni"]: Reading...
+module.eks.aws_eks_access_entry.this["cluster_creator"]: Refreshing state... [id=learn-auth-eks:arn:aws:iam::564580819447:user/learn-auth]
+module.eks.time_sleep.this[0]: Refreshing state... [id=2026-11-26T03:09:33Z]
+module.eks.module.eks_managed_node_group["system"].module.user_data.null_resource.validate_cluster_service_cidr: Refreshing state... [id=8090019584018829672]
+module.eks.module.eks_managed_node_group["system"].data.aws_ssm_parameter.ami[0]: Reading...
+module.eks.module.eks_managed_node_group["system"].aws_launch_template.this[0]: Refreshing state... [id=lt-0f6084b5f97a3c96f]
+module.eks.module.eks_managed_node_group["system"].data.aws_ssm_parameter.ami[0]: Read complete after 0s [id=/aws/service/eks/optimized-ami/1.33/amazon-linux-2023/arm64/standard/recommended/release_version]
+module.eks.module.eks_managed_node_group["system"].aws_eks_node_group.this[0]: Refreshing state... [id=learn-auth-eks:system-4b7d6175975cbfeb13a6e2298d]
+module.eks.data.tls_certificate.this[0]: Read complete after 1s [id=b1b539daa206035ae3c3e28288b0681fa1b462f3]
+module.eks.aws_iam_openid_connect_provider.oidc_provider[0]: Refreshing state... [id=arn:aws:iam::564580819447:oidc-provider/oidc.eks.us-east-1.amazonaws.com/id/75D0241BE3D59BBABF40850606F59C09]
+module.eks.data.aws_eks_addon_version.this["coredns"]: Read complete after 1s [id=coredns]
+module.eks.data.aws_eks_addon_version.this["kube-proxy"]: Read complete after 3s [id=kube-proxy]
+module.eks.data.aws_eks_addon_version.this["eks-pod-identity-agent"]: Read complete after 3s [id=eks-pod-identity-agent]
+module.eks.data.aws_eks_addon_version.this["vpc-cni"]: Read complete after 4s [id=vpc-cni]
+module.eks.aws_eks_addon.before_compute["vpc-cni"]: Refreshing state... [id=learn-auth-eks:vpc-cni]
+module.eks.aws_eks_addon.before_compute["eks-pod-identity-agent"]: Refreshing state... [id=learn-auth-eks:eks-pod-identity-agent]
+module.eks.aws_eks_access_policy_association.this["cluster_creator_admin"]: Refreshing state... [id=learn-auth-eks#arn:aws:iam::564580819447:user/learn-auth#arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy]
+module.eks.aws_eks_addon.this["kube-proxy"]: Refreshing state... [id=learn-auth-eks:kube-proxy]
+module.eks.aws_eks_addon.this["coredns"]: Refreshing state... [id=learn-auth-eks:coredns]
+aws_eks_pod_identity_association.alb_controller: Refreshing state... [id=a-sibyuup3cnu4velge]
+aws_eks_pod_identity_association.eso: Refreshing state... [id=a-o7qhvnqanfosn5oz0]
+module.karpenter.aws_sqs_queue.this[0]: Refreshing state... [id=https://sqs.us-east-1.amazonaws.com/564580819447/Karpenter-learn-auth-eks]
+module.karpenter.aws_cloudwatch_event_rule.this["health_event"]: Refreshing state... [id=KarpenterHealthEvent-68623558aec3ea557fc8599362]
+module.karpenter.data.aws_iam_policy_document.controller_assume_role[0]: Reading...
+module.karpenter.aws_cloudwatch_event_rule.this["instance_state_change"]: Refreshing state... [id=KarpenterInstanceStateChange-84f047dd00b38d9318e53bbd4c]
+module.karpenter.aws_cloudwatch_event_rule.this["spot_interrupt"]: Refreshing state... [id=KarpenterSpotInterrupt-3126d6f5483f8fdab3ed05eba6]
+module.karpenter.aws_cloudwatch_event_rule.this["capacity_reservation_interruption"]: Refreshing state... [id=KarpenterCRInterruption-880b95a148b32e557ae839dbe8]
+module.karpenter.aws_cloudwatch_event_rule.this["instance_rebalance"]: Refreshing state... [id=KarpenterInstanceRebalance-3da69add5d5515f8103cbc6213]
+module.karpenter.data.aws_iam_policy_document.controller_assume_role[0]: Read complete after 0s [id=148955103]
+module.karpenter.aws_iam_role.node[0]: Refreshing state... [id=learn-auth-eks-karpenter]
+module.karpenter.aws_iam_role.controller[0]: Refreshing state... [id=KarpenterController-562b99c97f3f90f88403486cf5]
+helm_release.aws_load_balancer_controller: Refreshing state... [id=aws-load-balancer-controller]
+module.karpenter.aws_iam_role_policy_attachment.node_additional["AmazonSSMManagedInstanceCore"]: Refreshing state... [id=learn-auth-eks-karpenter/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+module.karpenter.aws_iam_role_policy_attachment.node["AmazonEKS_CNI_Policy"]: Refreshing state... [id=learn-auth-eks-karpenter/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+module.karpenter.aws_iam_role_policy_attachment.node["AmazonEKSWorkerNodePolicy"]: Refreshing state... [id=learn-auth-eks-karpenter/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy]
+module.karpenter.aws_iam_role_policy_attachment.node["AmazonEC2ContainerRegistryPullOnly"]: Refreshing state... [id=learn-auth-eks-karpenter/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly]
+module.karpenter.aws_eks_pod_identity_association.karpenter[0]: Refreshing state... [id=a-ysvp2bffbzgt69o8w]
+module.karpenter.data.aws_iam_policy_document.queue[0]: Reading...
+module.karpenter.aws_cloudwatch_event_target.this["capacity_reservation_interruption"]: Refreshing state... [id=KarpenterCRInterruption-880b95a148b32e557ae839dbe8-KarpenterInterruptionQueueTarget]
+module.karpenter.aws_cloudwatch_event_target.this["spot_interrupt"]: Refreshing state... [id=KarpenterSpotInterrupt-3126d6f5483f8fdab3ed05eba6-KarpenterInterruptionQueueTarget]
+module.karpenter.aws_cloudwatch_event_target.this["instance_rebalance"]: Refreshing state... [id=KarpenterInstanceRebalance-3da69add5d5515f8103cbc6213-KarpenterInterruptionQueueTarget]
+module.karpenter.aws_cloudwatch_event_target.this["instance_state_change"]: Refreshing state... [id=KarpenterInstanceStateChange-84f047dd00b38d9318e53bbd4c-KarpenterInterruptionQueueTarget]
+module.karpenter.aws_cloudwatch_event_target.this["health_event"]: Refreshing state... [id=KarpenterHealthEvent-68623558aec3ea557fc8599362-KarpenterInterruptionQueueTarget]
+module.karpenter.data.aws_iam_policy_document.queue[0]: Read complete after 0s [id=2740175212]
+module.karpenter.data.aws_iam_policy_document.controller[0]: Reading...
+module.karpenter.aws_sqs_queue_policy.this[0]: Refreshing state... [id=https://sqs.us-east-1.amazonaws.com/564580819447/Karpenter-learn-auth-eks]
+module.karpenter.data.aws_iam_policy_document.controller[0]: Read complete after 0s [id=3088199594]
+module.karpenter.aws_iam_policy.controller[0]: Refreshing state... [id=arn:aws:iam::564580819447:policy/KarpenterController-9dc35876a2d8f4bb7a55aade16]
+module.karpenter.aws_eks_access_entry.node[0]: Refreshing state... [id=learn-auth-eks:arn:aws:iam::564580819447:role/learn-auth-eks-karpenter]
+module.karpenter.aws_iam_role_policy_attachment.controller[0]: Refreshing state... [id=KarpenterController-562b99c97f3f90f88403486cf5/arn:aws:iam::564580819447:policy/KarpenterController-9dc35876a2d8f4bb7a55aade16]
+helm_release.karpenter: Refreshing state... [id=karpenter]
+flux_bootstrap_git.this: Refreshing state... [id=flux-system]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Releasing state lock. This may take a few moments...
