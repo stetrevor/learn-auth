@@ -16,6 +16,7 @@ module "eks" {
     eks-pod-identity-agent = { before_compute = true }
     kube-proxy             = {}
     vpc-cni                = { before_compute = true }
+    metrics-server         = {}
   }
 
   eks_managed_node_groups = {
