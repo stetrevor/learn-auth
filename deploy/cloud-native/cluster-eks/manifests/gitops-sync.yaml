@@ -91,7 +91,7 @@ spec:
   interval: 10m
   dependsOn:
     - name: infra-configs
-  path: ./deploy/cloud-native/clusters-eks/addons
+  path: ./deploy/cloud-native/cluster-eks/addons
   prune: true
   wait: true
   sourceRef:
