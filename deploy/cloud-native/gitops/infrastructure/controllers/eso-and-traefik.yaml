@@ -20,6 +20,9 @@ spec:
         name: external-secrets
   values:
     installCRDs: true
+    serviceAccount:
+      create: true
+      name: external-secrets
 ---
 apiVersion: v1
 kind: Namespace
