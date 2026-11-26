@@ -1,0 +1,30 @@
+=== DNS (Cloudflare Proxied) ===
+104.21.79.19
+172.67.168.178
+172.67.168.178
+104.21.79.19
+=== HTTPS Headers ===
+HTTP/2 404 
+date: Thu, 26 Nov 2026 05:31:21 GMT
+content-type: application/json
+content-length: 22
+server: cloudflare
+vary: Origin
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=H7kFQiE74h1vZZGtMq9RmNJ9dhe%2F%2BBM5usOqWY%2BOlUNa4uW%2FRXAZ5s50kLcqqVe%2BiNiXox%2FdV5odmHqQQzQKrarRrExaNQRSsOqkKrnvZy6gTcjCgNYGrRYU0TSl%2Fwmz3UnPl5gSlkvsSuVHFCA%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-ray: a606819ffcbbc714-ORD
+alt-svc: h3=":443"; ma=86400
+
+HTTP/2 401 
+date: Thu, 26 Nov 2026 05:31:22 GMT
+content-type: application/json; charset=utf-8
+content-length: 26
+server: cloudflare
+vary: Origin
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=N40QXOl4MWa7FnMMiO%2FfRV3QR%2BaKe9GiF2qC9kSt%2F0bnhG2SZ2sap9KHnZGTxlCZqr4htIg6F%2B6%2BMqx5sqWNsKazYxldHTb%2FexSe3SCbPkXpwQXMR2APTddIH%2BA8yqlc1NfjtnfVEXGWuEHiNw%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-ray: a60681a5affbdd56-ORD
+alt-svc: h3=":443"; ma=86400
+
