@@ -17,7 +17,7 @@ When building a cloud-native portfolio platform, the default instinct is to reac
 Instead, I split the platform into two deliberate stages:
 
 1. **Always-On Production Baseline (~$35/month on ARM64 k3s):** A two-node CNCF-certified k3s cluster running on AWS Graviton (`arm64`) EC2 instances. Because k3s ships with an embedded `metrics-server` and supports upstream `ResourceQuota`, `LimitRange`, `HorizontalPodAutoscaler` (HPA), and `NetworkPolicy`, it enforces the exact same pod-level security and scheduling guardrails as EKS at a fraction of the cost.
-2. **On-Demand Managed EKS Burst (~$5/day):** A separate Terraform stack (`cluster-eks/`) kept destroyed until needed for multi-AZ node autoscaling benchmarks (Karpenter), AWS Pod Identity validation, and live interview walkthroughs.
+2. **On-Demand Managed EKS Burst (~$5/day):** A separate Terraform stack (`clusters-eks/`) kept destroyed until needed for multi-AZ node autoscaling benchmarks (Karpenter), AWS Pod Identity validation, and live interview walkthroughs.
 
 ### End-to-End Request Flow
 

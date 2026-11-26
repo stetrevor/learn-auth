@@ -3,7 +3,7 @@ terraform {
 
   backend "s3" {
     bucket       = "trevorops-tfstate-564580819447-us-east-1"
-    key          = "learn-auth/cluster-eks/terraform.tfstate"
+    key          = "learn-auth/clusters-eks/terraform.tfstate"
     region       = "us-east-1"
     encrypt      = true
     use_lockfile = true
