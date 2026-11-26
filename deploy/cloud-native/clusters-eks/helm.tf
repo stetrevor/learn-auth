@@ -20,6 +20,9 @@ resource "helm_release" "aws_load_balancer_controller" {
   chart      = "aws-load-balancer-controller"
   namespace  = "kube-system"
 
+  timeout                    = 600
+  disable_openapi_validation = true
+
   set = [
     { name = "clusterName", value = module.eks.cluster_name },
     { name = "vpcId", value = module.vpc.vpc_id },
