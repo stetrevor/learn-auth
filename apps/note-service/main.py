@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 from typing import Annotated
 
-from authz import RequireNotePermission, cerbos_client
+from authz import RequireNotePermission
 from database import Base, engine, get_db
 from fastapi import Depends, FastAPI, Header, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -177,3 +177,8 @@ async def delete_note(
     await db.delete(note)
     await db.commit()
     return {"status": "deleted", "note_id": note.id}
+
+
+@app.get("/health", status_code=status.HTTP_200_OK, tags=["health"])
+async def health() -> dict[str, str]:
+    return {"status": "ok"}

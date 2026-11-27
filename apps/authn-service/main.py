@@ -1,6 +1,6 @@
 import secrets
 
-from fastapi import Depends, FastAPI, Request, Response
+from fastapi import Depends, FastAPI, Request, Response, status
 from settings import settings
 from starlette.middleware.cors import CORSMiddleware
 from supertokens import initSupertokens
@@ -68,3 +68,8 @@ async def verify_session_probe(
     # 200 OK: Expose user ID in response header for Traefik to forward
     response.headers["X-Authenticated-User-Id"] = session.get_user_id()
     return {"status": "authenticated"}
+
+
+@app.get("/health", status_code=status.HTTP_200_OK, tags=["health"])
+async def health() -> dict[str, str]:
+    return {"status": "ok"}
