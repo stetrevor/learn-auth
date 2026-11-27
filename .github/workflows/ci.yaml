@@ -145,8 +145,10 @@ jobs:
         working-directory: gitops
         run: |
           for overlay in cluster-k3s/k8s/overlays/k3s clusters-eks/k8s/overlays/eks; do
-            yq -i '(.images[] | select(.name == "ghcr.io/stetrevor/learn-auth/authn-service")).newTag = env(AUTHN_TAG)' "$overlay/kustomization.yaml"
-            yq -i '(.images[] | select(.name == "ghcr.io/stetrevor/learn-auth/note-service")).newTag = env(NOTE_TAG)' "$overlay/kustomization.yaml"
+            yq -i '(.images[] | select(.name == "authn-service")).newTag = env(AUTHN_TAG)' "$overlay/kustomization.yaml"
+            yq -i '(.images[] | select(.name == "note-service")).newTag = env(NOTE_TAG)' "$overlay/kustomization.yaml"
+            grep -q "$AUTHN_TAG" "$overlay/kustomization.yaml"
+            grep -q "$NOTE_TAG" "$overlay/kustomization.yaml"
           done
 
           mkdir -p policies/cerbos
